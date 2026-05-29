@@ -1,0 +1,3680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会玩 PLAYWELL - 高能量生活方式平台</title>
+  <style>
+    :root {
+      --paper: #f8f5ee;
+      --paper-soft: #fffaf1;
+      --ink: #19241d;
+      --muted: #68736a;
+      --green: #2f7a4b;
+      --green-deep: #173c2a;
+      --leaf: #5da86f;
+      --sun: #f3a23a;
+      --yellow: #f4ca64;
+      --sky: #4e9ab6;
+      --coral: #e86f51;
+      --night: #20222a;
+      --line: rgba(25, 36, 29, .1);
+      --shadow: 0 26px 70px rgba(27, 45, 35, .18);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans", "Noto Sans SC", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 13% 7%, rgba(244, 202, 100, .22), transparent 25rem),
+        radial-gradient(circle at 88% 14%, rgba(78, 154, 182, .18), transparent 26rem),
+        linear-gradient(140deg, #fffdf8 0%, var(--paper) 50%, #eef4f0 100%);
+      letter-spacing: 0;
+    }
+
+    button, input, a { font: inherit; }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 34px 0 54px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 12px 24px rgba(35, 103, 63, .2));
+    }
+
+    .brand-name {
+      display: grid;
+      gap: 1px;
+    }
+
+    .brand-name strong {
+      font-size: 25px;
+      line-height: 1;
+      font-weight: 850;
+    }
+
+    .brand-name span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 750;
+      letter-spacing: .14em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 250, 241, .72);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav a:first-child {
+      color: #fff;
+      background: var(--green-deep);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) 430px;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding: 24px 0 26px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green-deep);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border: 1px solid rgba(47, 122, 75, .18);
+      background: rgba(255, 250, 241, .7);
+      border-radius: 999px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 0 5px rgba(243, 162, 58, .16);
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(44px, 6vw, 78px);
+      line-height: 1.04;
+      font-weight: 900;
+      max-width: 780px;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      max-width: 640px;
+      font-size: 20px;
+      line-height: 1.75;
+      color: #3d493f;
+      font-weight: 500;
+    }
+
+    .brand-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--green-deep);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: .08em;
+    }
+
+    .brand-line::before,
+    .brand-line::after {
+      content: "";
+      width: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sun), var(--green));
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 20px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 850;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 16px 28px rgba(47, 122, 75, .25);
+    }
+
+    .btn-soft {
+      color: var(--green-deep);
+      border: 1px solid rgba(47, 122, 75, .2);
+      background: rgba(255, 250, 241, .82);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 36px;
+      max-width: 600px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 241, .68);
+      border-radius: 16px;
+      padding: 16px 15px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .phone-shell {
+      width: 390px;
+      margin-left: auto;
+      border-radius: 44px;
+      padding: 12px;
+      background: #1a241d;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, .28);
+    }
+
+    .phone {
+      position: relative;
+      height: 800px;
+      overflow: hidden;
+      border-radius: 34px;
+      background: var(--paper);
+      border: 1px solid rgba(255, 255, 255, .2);
+    }
+
+    .mobile-hero {
+      position: relative;
+      height: 362px;
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, .26) 0%, rgba(0, 0, 0, .08) 38%, rgba(9, 18, 12, .72) 100%),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mobile-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      width: fit-content;
+      border-radius: 999px;
+      background: rgba(11, 24, 15, .26);
+      backdrop-filter: blur(12px);
+    }
+
+    .mobile-brand svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .hero-label {
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .18);
+      backdrop-filter: blur(14px);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .mobile-hero h2 {
+      margin: 0;
+      font-size: 29px;
+      line-height: 1.18;
+      max-width: 300px;
+      font-weight: 900;
+    }
+
+    .mobile-hero p {
+      margin: 10px 0 0;
+      max-width: 310px;
+      color: rgba(255, 255, 255, .86);
+      line-height: 1.55;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .quick-cta {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .mobile-hero h2, .mobile-hero p, .hero-label {
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .mobile-hero.fading h2,
+    .mobile-hero.fading p,
+    .mobile-hero.fading .hero-label {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .hero-dots {
+      display: flex;
+      gap: 6px;
+      position: absolute;
+      bottom: 80px;
+      left: 18px;
+      z-index: 3;
+    }
+    .hero-dot-indicator {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.45);
+      transition: background .25s, width .25s;
+    }
+    .hero-dot-indicator.active {
+      background: #fff;
+      width: 18px;
+      border-radius: 999px;
+    }
+
+    .quick-cta button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .quick-cta button:first-child {
+      color: var(--green-deep);
+      background: #fff6df;
+    }
+
+    .quick-cta button:last-child {
+      color: #fff;
+      background: rgba(255, 255, 255, .18);
+      border: 1px solid rgba(255, 255, 255, .25);
+    }
+
+    .quick-cta button.is-active {
+      color: var(--green-deep);
+      background: #f4ca64;
+    }
+
+    .feed {
+      height: 438px;
+      overflow: auto;
+      padding: 16px 16px 86px;
+      scrollbar-width: none;
+    }
+
+    .feed::-webkit-scrollbar { display: none; }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow: auto;
+      padding-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #fffaf1;
+      border: 1px solid rgba(25, 36, 29, .08);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      cursor: pointer;
+      transition: color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      color: #fff;
+      background: var(--green-deep);
+      border-color: var(--green-deep);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin: 4px 0 12px;
+    }
+
+    .section-title h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .section-title span {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 850;
+    }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 18px;
+      background: #fffaf1;
+      border: 1px solid rgba(25, 36, 29, .08);
+      box-shadow: 0 10px 24px rgba(49, 67, 54, .07);
+      margin-bottom: 15px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(49, 67, 54, .1);
+    }
+
+    .event-card img {
+      width: 108px;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 13px;
+    }
+
+    .event-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .tag {
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(47, 122, 75, .1);
+      color: var(--green-deep);
+      font-size: 10px;
+      font-weight: 850;
+    }
+
+    .energy-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .energy-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 0 4px rgba(243, 162, 58, .16);
+    }
+
+    .event-card h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.28;
+    }
+
+    .event-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 850;
+      color: var(--green);
+    }
+
+    .mini-row span:last-child {
+      cursor: pointer;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(47, 122, 75, .1);
+    }
+
+    .mini-row span:last-child.is-active {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .creator-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .creator {
+      position: relative;
+      min-height: 168px;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .creator:hover {
+      transform: translateY(-2px);
+    }
+
+    .creator::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 28%, rgba(7, 18, 11, .78) 100%);
+    }
+
+    .creator > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .creator b {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .creator span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .82);
+      line-height: 1.35;
+      font-weight: 650;
+    }
+
+    .moment {
+      padding: 12px;
+      border-radius: 18px;
+      background: #fffaf1;
+      border: 1px solid rgba(25, 36, 29, .08);
+      margin-bottom: 14px;
+    }
+
+    .moment img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 13px;
+      margin-bottom: 10px;
+    }
+
+    .moment strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .moment span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .tabbar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 10px 8px;
+      border-radius: 24px;
+      background: rgba(255, 250, 241, .92);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(25, 36, 29, .08);
+      box-shadow: 0 -12px 28px rgba(28, 44, 34, .1);
+    }
+
+    .tab {
+      display: grid;
+      place-items: center;
+      gap: 4px;
+      color: #7a837b;
+      font-size: 10px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .tab svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2.2;
+    }
+
+    .tab.active {
+      color: var(--green);
+    }
+
+    .app-toast {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 88px;
+      z-index: 8;
+      padding: 11px 14px;
+      border-radius: 16px;
+      color: #fff;
+      background: rgba(23, 60, 42, .92);
+      box-shadow: 0 14px 28px rgba(23, 60, 42, .22);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .app-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sheet {
+      position: absolute;
+      inset: auto 12px 12px;
+      z-index: 10;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255, 250, 241, .96);
+      border: 1px solid rgba(25, 36, 29, .1);
+      box-shadow: 0 -18px 44px rgba(28, 44, 34, .2);
+      transform: translateY(calc(100% + 24px));
+      transition: transform .24s ease;
+    }
+
+    .sheet.show {
+      transform: translateY(0);
+    }
+
+    .sheet h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .sheet p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .sheet-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sheet-actions button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .sheet-actions button:first-child {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .sheet-actions button:last-child {
+      color: var(--green-deep);
+      background: #fffdf8;
+      border: 1px solid rgba(47, 122, 75, .18);
+    }
+
+    .state-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .state-card {
+      border-radius: 18px;
+      padding: 14px;
+      background: #fffaf1;
+      border: 1px solid rgba(25, 36, 29, .08);
+    }
+
+    .state-card strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .state-card span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .launch {
+      transform: translateY(-12px);
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(145deg, var(--green), var(--sun));
+      box-shadow: 0 12px 22px rgba(47, 122, 75, .3);
+    }
+
+    .brand-board {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 22px;
+    }
+
+    .strategy {
+      margin-top: 48px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      max-width: 650px;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 420px;
+      color: #425044;
+      line-height: 1.7;
+      font-weight: 550;
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .strategy-card {
+      min-height: 220px;
+      border-radius: 22px;
+      padding: 20px;
+      color: #fff;
+      display: grid;
+      align-content: space-between;
+      overflow: hidden;
+      position: relative;
+      background: var(--night);
+    }
+
+    .strategy-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -44px auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .14);
+    }
+
+    .strategy-card small {
+      font-size: 12px;
+      opacity: .72;
+      font-weight: 850;
+      letter-spacing: .1em;
+    }
+
+    .strategy-card strong {
+      display: block;
+      margin-top: 12px;
+      font-size: 22px;
+      line-height: 1.18;
+    }
+
+    .strategy-card p {
+      margin: 18px 0 0;
+      color: rgba(255, 255, 255, .8);
+      line-height: 1.6;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .journey {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-top: 26px;
+    }
+
+    .journey-map {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border: 1px solid rgba(25, 36, 29, .09);
+      border-radius: 18px;
+      background: #fffdf8;
+    }
+
+    .step b {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--green-deep);
+      font-size: 15px;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .screen-stack {
+      min-height: 455px;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(11, 17, 13, .1), rgba(11, 17, 13, .82)),
+        url("https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=1100&q=82");
+      background-size: cover;
+      background-position: center;
+      padding: 24px;
+      display: grid;
+      align-content: end;
+    }
+
+    .screen-stack h3 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      max-width: 460px;
+    }
+
+    .screen-stack p {
+      margin: 0;
+      max-width: 540px;
+      color: rgba(255, 255, 255, .82);
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    .floating-modules {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: min(310px, calc(100% - 48px));
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-module {
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(255, 253, 248, .88);
+      color: var(--ink);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .32);
+    }
+
+    .mini-module strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .mini-module span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 241, .78);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(40, 62, 47, .09);
+    }
+
+    .panel h3 {
+      margin: 0 0 18px;
+      font-size: 21px;
+    }
+
+    .logo-samples {
+      display: grid;
+      gap: 16px;
+    }
+
+    .logo-card {
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid rgba(25, 36, 29, .08);
+      background: #fffdf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo-card.dark {
+      background: var(--green-deep);
+      color: #fff;
+    }
+
+    .logo-horizontal {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-word {
+      display: grid;
+      gap: 3px;
+    }
+
+    .logo-word strong {
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .logo-word span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .18em;
+    }
+
+    .dark .logo-word span {
+      color: rgba(255, 255, 255, .66);
+    }
+
+    .explain {
+      display: grid;
+      gap: 14px;
+    }
+
+    .explain p {
+      margin: 0;
+      color: #425044;
+      line-height: 1.75;
+      font-weight: 550;
+    }
+
+    .tokens {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .token {
+      min-height: 88px;
+      border-radius: 16px;
+      padding: 12px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-weight: 850;
+      font-size: 13px;
+    }
+
+    .token span {
+      opacity: .74;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .motif-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .motif {
+      min-height: 120px;
+      border: 1px solid rgba(25, 36, 29, .08);
+      background: #fffdf8;
+      border-radius: 18px;
+      padding: 16px;
+      display: grid;
+      align-content: space-between;
+      gap: 14px;
+    }
+
+    .motif svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    .motif strong {
+      font-size: 15px;
+    }
+
+    .motif span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    @media (max-width: 980px) {
+      .page { width: min(680px, calc(100% - 28px)); }
+      .topbar { align-items: flex-start; }
+      .nav { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .phone-shell { margin: 0 auto; }
+      .brand-board { grid-template-columns: 1fr; }
+      .section-head { display: grid; }
+      .strategy-grid { grid-template-columns: repeat(2, 1fr); }
+      .journey { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 460px) {
+      .page { width: calc(100% - 20px); padding-top: 18px; }
+      .hero-copy { padding-top: 10px; }
+      h1 { font-size: 40px; }
+      .hero-copy p { font-size: 17px; }
+      .metrics { grid-template-columns: 1fr; }
+      .phone-shell { width: 100%; padding: 9px; border-radius: 36px; }
+      .phone { height: 760px; border-radius: 28px; }
+      .brand-board { margin-top: 30px; }
+      .tokens { grid-template-columns: repeat(2, 1fr); }
+      .motif-strip { grid-template-columns: 1fr; }
+      .logo-card { align-items: flex-start; flex-direction: column; }
+      .strategy-grid { grid-template-columns: 1fr; }
+      .floating-modules { position: static; width: auto; margin-bottom: 72px; }
+      .screen-stack { min-height: 560px; }
+    }
+
+    /* ========== Page Stack / Navigation ========== */
+    .detail-page {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: var(--paper);
+      border-radius: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform .28s cubic-bezier(.4, 0, .2, 1);
+      will-change: transform;
+    }
+    .detail-page.active {
+      transform: translateX(0);
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      flex-shrink: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      z-index: 2;
+    }
+    .detail-header.transparent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      background: transparent;
+      border-bottom: none;
+      color: #fff;
+    }
+    .back-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(25, 36, 29, .06);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .detail-header.transparent .back-btn {
+      background: rgba(255,255,255,.22);
+      color: #fff;
+    }
+    .back-btn svg { width: 18px; height: 18px; }
+    .detail-title {
+      font-size: 16px;
+      font-weight: 850;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .detail-body {
+      flex: 1;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .detail-body::-webkit-scrollbar { display: none; }
+
+    /* ========== Creator Profile Page ========== */
+    .creator-cover {
+      position: relative;
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+    .creator-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(9,18,12,.72) 100%);
+    }
+    .creator-avatar-lg {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      object-fit: cover;
+      position: absolute;
+      bottom: -32px;
+      left: 18px;
+      z-index: 3;
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    }
+    .creator-profile-info {
+      padding: 40px 18px 18px;
+    }
+    .creator-profile-info h2 {
+      margin: 0 0 2px;
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .creator-profile-info .role-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .creator-profile-info .bio {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 14px;
+    }
+    .creator-stats-row {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+    .creator-stat { text-align: center; }
+    .creator-stat strong { display: block; font-size: 18px; font-weight: 900; }
+    .creator-stat span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .creator-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-follow-lg {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 850;
+      color: #fff;
+      background: var(--green);
+      cursor: pointer;
+    }
+    .btn-follow-lg.following {
+      background: rgba(47,122,75,.12);
+      color: var(--green);
+    }
+    .btn-msg {
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(25,36,29,.12);
+      background: #fffdf8;
+      font-size: 14px;
+      font-weight: 850;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .creator-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 0 18px;
+    }
+    .creator-tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color .18s, border-color .18s;
+    }
+    .creator-tab.active {
+      color: var(--green-deep);
+      border-bottom-color: var(--green);
+    }
+    .creator-content {
+      padding: 14px 18px 80px;
+    }
+    .creator-event-card {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 16px;
+      background: #fffaf1;
+      border: 1px solid rgba(25,36,29,.08);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .creator-event-card img {
+      width: 80px; height: 72px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .creator-event-card h4 { margin: 0 0 4px; font-size: 14px; }
+    .creator-event-card .sub { font-size: 11px; color: var(--muted); font-weight: 650; }
+
+    /* ========== Event Detail Page ========== */
+    .event-detail-hero {
+      position: relative;
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+    }
+    .event-detail-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.08) 40%, rgba(9,18,12,.78) 100%);
+    }
+    .event-hero-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      padding: 16px;
+      color: #fff;
+    }
+    .event-hero-content h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .event-hero-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .event-hero-tags .tag {
+      background: rgba(255,255,255,.2);
+      color: #fff;
+    }
+
+    .event-detail-body {
+      padding: 14px 18px 100px;
+    }
+    .info-card {
+      border-radius: 16px;
+      padding: 14px;
+      background: #fffaf1;
+      border: 1px solid rgba(25,36,29,.08);
+      margin-bottom: 12px;
+    }
+    .info-card h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .info-item { font-size: 13px; }
+    .info-item .lbl { color: var(--muted); font-size: 11px; font-weight: 700; display: block; margin-bottom: 2px; }
+    .info-item .val { font-weight: 850; }
+
+    .schedule-list {
+      display: grid;
+      gap: 0;
+    }
+    .schedule-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(25,36,29,.06);
+    }
+    .schedule-item:last-child { border-bottom: none; }
+    .schedule-time {
+      font-size: 12px;
+      font-weight: 850;
+      color: var(--green);
+      text-align: right;
+      padding-top: 1px;
+    }
+    .schedule-item strong { font-size: 14px; display: block; margin-bottom: 2px; }
+    .schedule-item span { font-size: 12px; color: var(--muted); font-weight: 650; }
+
+    .leader-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .leader-card img {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .leader-card .name { font-weight: 850; font-size: 14px; }
+    .leader-card .role { font-size: 11px; color: var(--muted); font-weight: 650; }
+
+    .gear-list {
+      display: grid;
+      gap: 6px;
+    }
+    .gear-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .gear-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: rgba(47,122,75,.1);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .bottom-action-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 30;
+      padding: 12px 16px;
+      background: rgba(255,250,241,.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(25,36,29,.08);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .bottom-action-bar .price {
+      flex-shrink: 0;
+    }
+    .bottom-action-bar .price strong {
+      display: block;
+      font-size: 18px;
+      color: var(--coral);
+    }
+    .bottom-action-bar .price span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .btn-join {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 850;
+      color: #fff;
+      background: var(--green);
+      cursor: pointer;
+    }
+
+    /* ========== Checklist Detail Page ========== */
+    .checklist-cover {
+      background: linear-gradient(135deg, var(--green-deep), var(--green));
+      padding: 48px 18px 24px;
+      color: #fff;
+    }
+    .checklist-cover .cat {
+      font-size: 12px;
+      opacity: .8;
+      font-weight: 800;
+      letter-spacing: .08em;
+      margin-bottom: 8px;
+    }
+    .checklist-cover h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .checklist-cover .meta {
+      font-size: 13px;
+      opacity: .82;
+      font-weight: 650;
+    }
+    .checklist-body {
+      padding: 16px 18px 100px;
+    }
+    .checklist-section {
+      margin-bottom: 18px;
+    }
+    .checklist-section h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(25,36,29,.05);
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .check-circle {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(25,36,29,.18);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: background .18s, border-color .18s;
+    }
+    .check-item.done .check-circle {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .check-item.done .check-circle::after {
+      content: "✓";
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .check-item.done .check-label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(25,36,29,.05);
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .budget-row .amount {
+      font-weight: 850;
+      color: var(--green-deep);
+    }
+    .budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 0;
+      font-size: 16px;
+      font-weight: 900;
+      border-top: 2px solid rgba(25,36,29,.1);
+      margin-top: 8px;
+    }
+    .tip-card {
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(243,162,58,.1);
+      border: 1px solid rgba(243,162,58,.18);
+      font-size: 13px;
+      color: var(--green-deep);
+      line-height: 1.55;
+      margin-bottom: 8px;
+      font-weight: 650;
+    }
+    .tip-card::before {
+      content: "💡 ";
+    }
+
+    /* ========== Full Profile Page ========== */
+    .my-profile-header {
+      text-align: center;
+      padding: 28px 18px 22px;
+    }
+    .my-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 3px solid var(--paper);
+      box-shadow: 0 6px 20px rgba(0,0,0,.08);
+    }
+    .my-profile-header h2 {
+      margin: 0 0 2px;
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .my-profile-header .energy-lvl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--sun);
+      font-weight: 850;
+      margin-top: 4px;
+    }
+    .energy-bar-wrap {
+      margin: 0 18px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(25,36,29,.06);
+      overflow: hidden;
+    }
+    .energy-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sun), var(--green));
+      transition: width .4s ease;
+    }
+    .my-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 16px 18px;
+    }
+    .my-stat-card {
+      text-align: center;
+      padding: 14px 8px;
+      border-radius: 16px;
+      background: #fffaf1;
+      border: 1px solid rgba(25,36,29,.06);
+    }
+    .my-stat-card strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--green-deep);
+    }
+    .my-stat-card span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .my-section {
+      padding: 0 18px 14px;
+    }
+    .my-section h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 850;
+    }
+    .my-list-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #fffaf1;
+      border: 1px solid rgba(25,36,29,.06);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .my-list-item .icon-sq {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .my-list-item .info { flex: 1; }
+    .my-list-item .info strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .my-list-item .info span { font-size: 11px; color: var(--muted); font-weight: 650; }
+    .my-list-item .arrow { color: var(--muted); font-size: 14px; }
+
+    /* ========== Play Guide Page ========== */
+    .guide-cover {
+      padding: 48px 18px 28px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .guide-cover::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+    }
+    .guide-cover .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.18);
+      font-size: 12px;
+      font-weight: 850;
+      margin-bottom: 14px;
+    }
+    .guide-cover h2 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 900;
+      position: relative;
+      z-index: 1;
+    }
+    .guide-cover .sub {
+      font-size: 14px;
+      opacity: .85;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      line-height: 1.5;
+    }
+
+    .guide-body {
+      padding: 16px 18px 80px;
+    }
+
+    .guide-section {
+      margin-bottom: 22px;
+    }
+    .guide-section h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .guide-section .section-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    /* Level progression cards */
+    .level-cards {
+      display: grid;
+      gap: 10px;
+    }
+    .level-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(25,36,29,.08);
+      background: #fffdf8;
+    }
+    .level-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+    .level-badge {
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .level-info { flex: 1; }
+    .level-info strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+    .level-info .tags-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .level-info .mini-tag {
+      font-size: 10px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .level-card-body {
+      padding: 0 16px 14px;
+    }
+    .level-card-body .desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .level-gear-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .level-gear-item {
+      font-size: 12px;
+      font-weight: 650;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(25,36,29,.03);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .level-gear-item .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .level-budget {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 850;
+      color: var(--green-deep);
+    }
+
+    /* Level colors */
+    .level-beginner .level-badge { background: rgba(93,168,111,.15); }
+    .level-beginner .level-badge { color: #5da86f; }
+    .level-beginner { border-left: 3px solid #5da86f; }
+    .level-beginner .mini-tag { background: rgba(93,168,111,.12); color: #3d7a4b; }
+
+    .level-intermediate .level-badge { background: rgba(78,154,182,.15); }
+    .level-intermediate .level-badge { color: #4e9ab6; }
+    .level-intermediate { border-left: 3px solid #4e9ab6; }
+    .level-intermediate .mini-tag { background: rgba(78,154,182,.12); color: #3a7a8f; }
+
+    .level-advanced .level-badge { background: rgba(232,111,81,.15); }
+    .level-advanced .level-badge { color: #e86f51; }
+    .level-advanced { border-left: 3px solid #e86f51; }
+    .level-advanced .mini-tag { background: rgba(232,111,81,.12); color: #c45a3d; }
+
+    /* Path recommendation */
+    .path-card {
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(47,122,75,.06), rgba(243,162,58,.08));
+      border: 1px solid rgba(47,122,75,.12);
+      margin-bottom: 12px;
+    }
+    .path-card h4 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .path-steps {
+      display: grid;
+      gap: 8px;
+    }
+    .path-step {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .path-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--green-deep);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .path-step strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .path-step span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border: 1px solid rgba(25,36,29,.08);
+      border-radius: 16px;
+      background: #fffdf8;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .faq-q::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 700;
+      transition: transform .2s;
+    }
+    .faq-item.open .faq-q::after {
+      content: "−";
+      color: var(--green);
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .28s ease, padding .28s ease;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 16px 14px;
+    }
+    .faq-a p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    /* Guide banner in feed */
+    .guide-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+      color: #fff;
+    }
+    .guide-banner:hover { transform: translateY(-2px); }
+    .guide-banner .banner-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,.2);
+    }
+    .guide-banner .banner-info { flex: 1; }
+    .guide-banner .banner-info strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+    .guide-banner .banner-info span {
+      font-size: 12px;
+      opacity: .85;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .guide-banner .banner-arrow {
+      font-size: 18px;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <svg class="mark" viewBox="0 0 64 64" aria-label="会玩 logo">
+          <defs>
+            <linearGradient id="markGradient" x1="6" y1="60" x2="58" y2="4" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#f3a23a"/>
+              <stop offset=".45" stop-color="#5da86f"/>
+              <stop offset="1" stop-color="#173c2a"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 3 60 54H4Z" fill="url(#markGradient)"/>
+          <path d="M18 38Q32 22 46 38" fill="none" stroke="#fff8e7" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="42" cy="28" r="5" fill="#fff8e7"/>
+        </svg>
+        <div class="brand-name">
+          <strong>会玩</strong>
+          <span>PLAYWELL</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#home">首页概念</a>
+        <a href="#strategy">产品策略</a>
+        <a href="#logo">Logo</a>
+        <a href="#visual">视觉系统</a>
+      </nav>
+    </header>
+
+    <section class="hero-grid" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">高能量生活方式兴趣平台</div>
+        <h1>跟会玩的人，把身体和状态重新点亮。</h1>
+        <p>用真实、有质感、可参与的内容，让你一进来就被高能量生活状态吸引，从向往走到出发，把普通周末重新点亮。</p>
+        <div class="brand-line">PLAYWELL · 玩出更好的状态</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#home">看首页原型
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-soft" href="#logo">查看品牌标识</a>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <strong>5</strong>
+            <span>首批兴趣场景</span>
+          </div>
+          <div class="metric">
+            <strong>1屏</strong>
+            <span>建立生活状态吸引</span>
+          </div>
+          <div class="metric">
+            <strong>3步</strong>
+            <span>向往、关注、出发</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-shell" aria-label="会玩 App 首页原型">
+        <div class="phone" id="appPrototype">
+          <div class="app-toast" id="appToast"></div>
+          <section class="mobile-hero" id="mobileHero">
+            <div class="mobile-status">
+              <div class="mobile-brand">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M32 3 60 54H4Z" fill="#fff8e7"/>
+                  <path d="M18 38Q32 22 46 38" fill="none" stroke="#f3a23a" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="42" cy="28" r="5" fill="#f3a23a"/>
+                </svg>
+                <b>会玩 PLAYWELL</b>
+              </div>
+              <span>杭州 24°C</span>
+            </div>
+            <div>
+              <div class="hero-label" id="heroLabel">本周精选 · 新手友好</div>
+              <h2 id="heroTitle">离开城市 2 小时，把周末还给自己</h2>
+              <p id="heroDesc">露营领玩人阿野带队，去山谷里吃一顿日落晚餐。</p>
+              <div class="quick-cta">
+                <button type="button" id="wantBtn" data-scene-event="camp1">去看看这场活动</button>
+                <button type="button" id="followBtn" data-scene-creator="阿野">关注阿野</button>
+              </div>
+              <div class="hero-dots" id="heroDots">
+                <span class="hero-dot-indicator active"></span>
+                <span class="hero-dot-indicator"></span>
+                <span class="hero-dot-indicator"></span>
+                <span class="hero-dot-indicator"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="feed" id="appFeed">
+            <div class="chips">
+              <span class="chip active">推荐</span>
+              <span class="chip">露营</span>
+              <span class="chip">钓鱼</span>
+              <span class="chip">徒步</span>
+              <span class="chip">骑行</span>
+              <span class="chip">机车</span>
+            </div>
+
+            <div class="section-title">
+              <h3>本周值得出发</h3>
+              <span>全部</span>
+            </div>
+            <article class="event-card">
+              <img src="https://images.unsplash.com/photo-1475483768296-6163e08872a1?auto=format&fit=crop&w=360&q=82" alt="露营活动">
+              <div>
+                <div class="event-meta">
+                  <span class="tag energy-dot">周六</span>
+                  <span class="tag">新手局</span>
+                </div>
+                <h4>山谷轻露营：把普通周末过得很舒服</h4>
+                <p>杭州径山 · 16 人 · 领玩人阿野</p>
+                <div class="mini-row">
+                <span class="energy-dot">已有 12 人想去</span>
+                <span>加入这场</span>
+                </div>
+              </div>
+            </article>
+
+            <div class="section-title">
+              <h3>跟领玩人学怎么玩</h3>
+              <span>换一批</span>
+            </div>
+            <div class="creator-row">
+              <div class="creator" style="background-image: url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=420&q=82');">
+                <b>林川｜徒步领玩人</b>
+                <span>适合想恢复状态、又怕强度太高的人。</span>
+              </div>
+              <div class="creator" style="background-image: url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=420&q=82'); background-position: 64% center;">
+                <b>小北｜骑行领玩人</b>
+                <span>用下班后的 18 公里，把低能量甩掉。</span>
+              </div>
+            </div>
+
+            <div class="section-title">
+              <h3>会玩的人怎么生活</h3>
+              <span>高光记录</span>
+            </div>
+            <article class="moment">
+              <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=760&q=82" alt="户外高光记录">
+              <strong>在水边待一下午，比刷手机更解压</strong>
+              <span>路亚新手 @南风 · 收藏了「第一次抛竿清单」</span>
+            </article>
+          </section>
+
+          <nav class="tabbar" aria-label="App 底部导航">
+            <div class="tab active" data-tab="home">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z" stroke="currentColor" stroke-linejoin="round"/></svg>
+              首页
+            </div>
+            <div class="tab" data-tab="circles">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 12h16M4 19h16" stroke="currentColor" stroke-linecap="round"/></svg>
+              圈子
+            </div>
+            <div class="tab" data-tab="launch">
+              <div class="launch">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              出发
+            </div>
+            <div class="tab" data-tab="events">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v4M17 3v4M4 9h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              活动
+            </div>
+            <div class="tab" data-tab="profile">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" stroke="currentColor" stroke-linecap="round"/></svg>
+              我的
+            </div>
+          </nav>
+          <div class="sheet" id="actionSheet" aria-hidden="true">
+            <h3>准备出发</h3>
+            <p id="sheetCopy">选择一个轻量动作，把这次兴趣从想法推进到真实计划。</p>
+            <div class="sheet-actions">
+              <button type="button" id="joinBtn">报名新手局</button>
+              <button type="button" id="saveBtn">保存清单</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strategy" id="strategy">
+      <div class="section-head">
+        <h2>第一版不做“大而全社区”，先把向往感和行动转化做深。</h2>
+        <p>会玩的首屏目标不是解释功能，而是让用户立刻看到一种更有能量的生活状态，再用领玩人、清单和活动把兴趣从内容消费推进到真实参与。</p>
+      </div>
+
+      <div class="strategy-grid">
+        <article class="strategy-card" style="background:#173c2a;">
+          <div>
+            <small>01 POSITION</small>
+            <strong>生活状态先行</strong>
+          </div>
+          <p>内容优先展示“我也想这样过周末”的结果感，而不是先堆教程和攻略。</p>
+        </article>
+        <article class="strategy-card" style="background:#4e9ab6;">
+          <div>
+            <small>02 TRUST</small>
+            <strong>头部玩家带路</strong>
+          </div>
+          <p>每个场景先建立少量高质量领玩人，用人格、审美和专业度撑起信任。</p>
+        </article>
+        <article class="strategy-card" style="background:#e86f51;">
+          <div>
+            <small>03 ACTION</small>
+            <strong>从收藏到出发</strong>
+          </div>
+          <p>活动、清单、路线和新手局降低门槛，让用户不只点赞，也能真的参与。</p>
+        </article>
+        <article class="strategy-card" style="background:#20222a;">
+          <div>
+            <small>04 RETENTION</small>
+            <strong>记录高光时刻</strong>
+          </div>
+          <p>把一次体验沉淀成动态、成就和圈层关系，形成用户粘性和复访理由。</p>
+        </article>
+      </div>
+
+      <div class="journey">
+        <div class="panel">
+          <h3>核心用户路径</h3>
+          <div class="journey-map">
+            <div class="step">
+              <b>看</b>
+              <div>
+                <strong>被真实场景吸引</strong>
+                <span>首屏用真实户外生活方式照片、城市距离、天气和人群状态，让内容更像一个可抵达的邀请。</span>
+              </div>
+            </div>
+            <div class="step">
+              <b>信</b>
+              <div>
+                <strong>关注领玩人</strong>
+                <span>用户不只关注兴趣标签，也关注“谁带我玩”。领玩人主页承载审美、路线、装备和活动记录。</span>
+              </div>
+            </div>
+            <div class="step">
+              <b>学</b>
+              <div>
+                <strong>获得新手清单</strong>
+                <span>每个兴趣场景都有可保存的入门清单，解决“不知道怎么开始”的阻力。</span>
+              </div>
+            </div>
+            <div class="step">
+              <b>去</b>
+              <div>
+                <strong>报名轻量活动</strong>
+                <span>首批活动控制人数、强度和安全边界，以新手局建立口碑，而不是一开始追求活动数量。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-stack">
+          <div class="floating-modules">
+            <div class="mini-module">
+              <strong>今日能量推荐</strong>
+              <span>结合城市、天气、时间和兴趣偏好，推荐“今天适合做什么”。</span>
+            </div>
+            <div class="mini-module">
+              <strong>领玩人认证</strong>
+              <span>用路线经验、活动口碑、内容质量和安全意识建立可信度。</span>
+            </div>
+            <div class="mini-module">
+              <strong>第一次清单</strong>
+              <span>装备、预算、强度、注意事项和可替代方案，让新手敢开始。</span>
+            </div>
+          </div>
+          <div>
+            <h3>首批内容栏目建议</h3>
+            <p>首页保持“推荐场景 + 领玩人 + 本周活动 + 高光记录”的结构。它既能承接流量，也能把流量导向关注、收藏、报名和发布记录，避免变成纯内容流。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-board" id="logo">
+      <div class="panel">
+        <h3>Logo 方向</h3>
+        <div class="logo-samples">
+          <div class="logo-card">
+            <div class="logo-horizontal">
+              <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lg2" x1="6" y1="60" x2="58" y2="4" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#f3a23a"/><stop offset=".45" stop-color="#5da86f"/><stop offset="1" stop-color="#173c2a"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 3 60 54H4Z" fill="url(#lg2)"/>
+                <path d="M18 38Q32 22 46 38" fill="none" stroke="#fff8e7" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="42" cy="28" r="5" fill="#fff8e7"/>
+              </svg>
+              <div class="logo-word">
+                <strong>会玩</strong>
+                <span>PLAYWELL · LIVE WITH MORE ENERGY</span>
+              </div>
+            </div>
+          </div>
+          <div class="logo-card dark">
+            <div class="logo-horizontal">
+              <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 3 60 54H4Z" fill="#fff8e7"/>
+                <path d="M18 38Q32 22 46 38" fill="none" stroke="#f3a23a" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="42" cy="28" r="5" fill="#f3a23a"/>
+              </svg>
+              <div class="logo-word">
+                <strong>PLAYWELL</strong>
+                <span>LIVE WITH MORE ENERGY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="visual">
+        <h3>视觉原则</h3>
+        <div class="explain">
+          <p>英文版不使用拼音，采用 PLAYWELL 作为独立英文品牌名。它把“会玩”翻译成一种生活能力：懂得把兴趣、场景和人连接起来，让生活更有状态。</p>
+          <p>标识由“地点标记、路径、太阳”组合而成：代表出发、探索和能量补给。它会进入产品里的活动状态、出发按钮、领玩人认证和高光标签，而不是只放在启动页。</p>
+          <p>UI 使用米白底、自然绿、暖阳橙和少量深墨绿，配合真实场景照片，让页面有生机但不喧闹，精致但不端着。</p>
+        </div>
+        <div class="motif-strip">
+          <div class="motif">
+            <svg viewBox=”0 0 64 64” aria-hidden=”true”>
+              <path d=”M32 3 60 54H4Z” fill=”#2f7a4b”/>
+              <path d=”M18 38Q32 22 46 38” fill=”none” stroke=”#f3a23a” stroke-width=”5” stroke-linecap=”round”/>
+              <circle cx=”42” cy=”28” r=”5” fill=”#f3a23a”/>
+            </svg>
+            <strong>山峰</strong>
+            <span>每一次出发都是向上的能量积累，探索更高的生活状态。</span>
+          </div>
+          <div class="motif">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M13 40c9-16 22-21 39-15" fill="none" stroke="#2f7a4b" stroke-width="6" stroke-linecap="round"/>
+              <path d="M20 50c8-5 17-6 27-2" fill="none" stroke="#f3a23a" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <strong>路径</strong>
+            <span>从向往到关注，再到报名出发，产品路径围绕行动展开。</span>
+          </div>
+          <div class="motif">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="12" fill="#f3a23a"/>
+              <path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" stroke="#2f7a4b" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <strong>能量</strong>
+            <span>用暖阳点、能量标签和完成反馈，持续表达生活状态被点亮。</span>
+          </div>
+        </div>
+        <div class="tokens">
+          <div class="token" style="background:#173c2a;">深墨绿<span>#173C2A</span></div>
+          <div class="token" style="background:#2f7a4b;">自然绿<span>#2F7A4B</span></div>
+          <div class="token" style="background:#f3a23a;">暖阳橙<span>#F3A23A</span></div>
+          <div class="token" style="background:#f8f5ee;color:#19241d;border:1px solid rgba(25,36,29,.1);">米白底<span>#F8F5EE</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var data = {
+        "推荐": {
+          hero: ["本周精选 · 新手友好", "离开城市 2 小时，把周末还给自己", "露营领玩人阿野带队，去山谷里吃一顿日落晚餐。", "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82", "关注阿野"],
+          event: ["山谷轻露营：把普通周末过得很舒服", "杭州径山 · 16 人 · 领玩人阿野", "https://images.unsplash.com/photo-1475483768296-6163e08872a1?auto=format&fit=crop&w=360&q=82", "12"],
+          creators: [["林川｜徒步领玩人", "适合想恢复状态、又怕强度太高的人。"], ["小北｜骑行领玩人", "用下班后的 18 公里，把低能量甩掉。"]],
+          moment: ["在水边待一下午，比刷手机更解压", "路亚新手 @南风 · 收藏了「第一次抛竿清单」", "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=760&q=82"]
+        },
+        "露营": {
+          hero: ["露营 · 城市短逃离", "今晚睡在风里，醒来就是山谷早餐", "从装备清单到营地晚餐，领玩人帮新手把第一次安排妥当。", "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=82", "关注阿野"],
+          event: ["溪边轻露营：不用买齐装备也能出发", "杭州临安 · 12 人 · 领玩人阿野", "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=360&q=82", "18"],
+          creators: [["阿野｜露营主理人", "把装备、餐食和营地动线讲得很清楚。"], ["麦子｜户外料理", "适合想把露营吃得更有仪式感的人。"]],
+          moment: ["山谷早餐比闹钟更能叫醒人", "新手 @鹿西 · 保存了「露营装备轻量版」", "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=760&q=82"]
+        },
+        "钓鱼": {
+          hero: ["钓鱼 · 放空半日", "找一处水边，把注意力慢下来", "路亚领玩人带你认识水域、竿轮和第一套拟饵。", "https://images.unsplash.com/photo-1519659528534-7fd733a832a0?auto=format&fit=crop&w=900&q=82", "关注南风"],
+          event: ["新手路亚半日局：第一次抛竿练习", "杭州富阳 · 8 人 · 领玩人南风", "https://images.unsplash.com/photo-1541746972996-4e0b0f93e586?auto=format&fit=crop&w=360&q=82", "9"],
+          creators: [["南风｜路亚领玩人", "从安全、鱼情和装备预算开始带。"], ["老许｜溪流钓", "会帮新手避开不适合入门的坑。"]],
+          moment: ["一下午只钓到风，也觉得赚到了", "用户 @青石 · 收藏了「路亚第一套装备」", "https://images.unsplash.com/photo-1520725163059-3c9d1618ae0d?auto=format&fit=crop&w=760&q=82"]
+        },
+        "徒步": {
+          hero: ["徒步 · 恢复状态", "用一条轻路线，把身体重新打开", "领玩人根据强度、补给和交通，把周末徒步拆成简单选择。", "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=82", "关注林川"],
+          event: ["低强度山脊线：适合第一次徒步", "杭州西湖群山 · 14 人 · 领玩人林川", "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=360&q=82", "21"],
+          creators: [["林川｜徒步领玩人", "把路线强度和撤退点讲清楚。"], ["一宁｜城市徒步", "适合下班后想轻运动的人。"]],
+          moment: ["走到山顶那一刻，城市噪音都远了", "用户 @叶子 · 完成了「5 公里新手线」", "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=760&q=82"]
+        },
+        "骑行": {
+          hero: ["骑行 · 下班充电", "18 公里夜骑，把低能量甩在身后", "从路线、配速到补给点，骑行领玩人带你轻松加入。", "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=82", "关注小北"],
+          event: ["江边夜骑：下班后的轻量出汗", "杭州滨江 · 20 人 · 领玩人小北", "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=360&q=82", "26"],
+          creators: [["小北｜骑行领玩人", "懂路线，也懂新手的体能焦虑。"], ["阿澈｜公路车玩家", "帮你判断装备是否真的需要升级。"]],
+          moment: ["风从耳边过去，整个人都亮了一点", "用户 @舟舟 · 加入了「夜骑新手群」", "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=760&q=82"]
+        },
+        "机车": {
+          hero: ["机车 · 城市边界", "去风更大的地方，换一种周末节奏", "机车领玩人提供安全路线、集合点和新手同行建议。", "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=82", "关注阿澈"],
+          event: ["近郊咖啡骑：新手友好巡航线", "杭州良渚 · 10 人 · 领玩人阿澈", "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=360&q=82", "15"],
+          creators: [["阿澈｜机车领玩人", "安全边界清晰，节奏稳定。"], ["可乐｜复古车玩家", "懂拍照点，也懂骑行礼仪。"]],
+          moment: ["不是为了赶路，是为了重新感到自由", "用户 @十一 · 收藏了「第一次组队骑行」", "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=760&q=82"]
+        }
+      };
+
+      var creators = {
+        aye: {
+          id: "aye", name: "阿野", title: "露营主理人",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=82",
+          cover: "https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=800&q=82",
+          bio: "5 年户外露营经验，擅长把复杂装备清单简化成新手也能看懂的出发指南。相信好营地不需要走很远。",
+          stats: { events: 47, followers: "3.2k", routes: 12 },
+          events: [
+            { title: "山谷轻露营：把普通周末过得很舒服", date: "周六 09:30", location: "杭州径山", img: "https://images.unsplash.com/photo-1475483768296-6163e08872a1?auto=format&fit=crop&w=360&q=82" },
+            { title: "溪边轻露营：不用买齐装备也能出发", date: "周日 10:00", location: "杭州临安", img: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=360&q=82" },
+            { title: "星空露营夜：帐篷外就是银河", date: "下周六 14:00", location: "安吉天荒坪", img: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=360&q=82" }
+          ],
+          routes: [
+            { title: "径山轻露营路线", desc: "适合第一次露营，全程有信号和补给点", tags: ["新手", "2天1夜"] },
+            { title: "临安溪边营地指南", desc: "玩水 + 露营，夏天首选", tags: ["玩水", "亲子友好"] }
+          ],
+          checklists: [
+            { title: "第一次露营装备清单（轻量版）", desc: "不用买齐全部装备，这份就够了", saved: "1.2k" },
+            { title: "露营食材准备指南", desc: "从早餐到晚餐，户外也好吃", saved: "860" }
+          ]
+        },
+        nanfeng: {
+          id: "nanfeng", name: "南风", title: "路亚领玩人",
+          avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=82",
+          cover: "https://images.unsplash.com/photo-1519659528534-7fd733a832a0?auto=format&fit=crop&w=800&q=82",
+          bio: "路亚钓鱼 6 年，擅长带新手认识水域、竿轮搭配和拟饵选择。比起钓多少鱼，更在意在水边待一下午的状态。",
+          stats: { events: 32, followers: "1.8k", routes: 8 },
+          events: [
+            { title: "新手路亚半日局：第一次抛竿练习", date: "周六 07:00", location: "杭州富阳", img: "https://images.unsplash.com/photo-1541746972996-4e0b0f93e586?auto=format&fit=crop&w=360&q=82" },
+            { title: "溪流探钓：寻找马口和溪哥", date: "周日 06:30", location: "临安溪流", img: "https://images.unsplash.com/photo-1520725163059-3c9d1618ae0d?auto=format&fit=crop&w=360&q=82" }
+          ],
+          routes: [
+            { title: "富阳路亚标点地图", desc: "公开水域，适合新手练习抛投", tags: ["新手", "免费"] }
+          ],
+          checklists: [
+            { title: "路亚第一套装备清单", desc: "竿、轮、线、饵，入门预算方案", saved: "960" },
+            { title: "路亚拟饵选择指南", desc: "根据鱼情和天气选对饵", saved: "520" }
+          ]
+        },
+        linchuan: {
+          id: "linchuan", name: "林川", title: "徒步领玩人",
+          avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=82",
+          cover: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=82",
+          bio: "走过江浙 60+ 条徒步路线，坚持把每条路线的强度、撤退点和补给情况讲清楚。适合想恢复状态、又怕强度太高的人。",
+          stats: { events: 58, followers: "4.1k", routes: 23 },
+          events: [
+            { title: "低强度山脊线：适合第一次徒步", date: "周日 08:00", location: "杭州西湖群山", img: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=360&q=82" },
+            { title: "九溪十八涧轻徒步", date: "周六 08:30", location: "杭州九溪", img: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=360&q=82" }
+          ],
+          routes: [
+            { title: "西湖群山 5 公里新手线", desc: "有撤退点，全程约 2.5 小时", tags: ["新手", "半日"] },
+            { title: "徽杭古道经典穿越", desc: "中等强度，需要一定基础", tags: ["中级", "1天"] }
+          ],
+          checklists: [
+            { title: "第一次徒步装备清单", desc: "鞋、包、衣物、补给，入门必备", saved: "2.1k" },
+            { title: "徒步补给和水分指南", desc: "带多少水、吃什么，科学补给", saved: "1.4k" }
+          ]
+        },
+        xiaobei: {
+          id: "xiaobei", name: "小北", title: "骑行领玩人",
+          avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=82",
+          cover: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=82",
+          bio: "骑行 4 年，专攻城市夜骑和周末短线。懂路线，也懂新手的体能焦虑——18 公里起步，不快不卷。",
+          stats: { events: 41, followers: "2.6k", routes: 15 },
+          events: [
+            { title: "江边夜骑：下班后的轻量出汗", date: "周六 16:00", location: "杭州滨江", img: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=360&q=82" },
+            { title: "龙井爬坡晨骑", date: "周日 06:00", location: "杭州龙井", img: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=360&q=82" }
+          ],
+          routes: [
+            { title: "滨江夜骑 18 公里线", desc: "沿江绿道，路况好，适合新手", tags: ["新手", "夜骑"] },
+            { title: "西湖环线 22 公里", desc: "经典路线，有坡但不算难", tags: ["中级", "晨骑"] }
+          ],
+          checklists: [
+            { title: "骑行新手装备清单", desc: "车、头盔、灯、水壶，安全第一", saved: "1.5k" },
+            { title: "夜骑安全指南", desc: "灯光、路线、跟车距离注意事项", saved: "890" }
+          ]
+        },
+        ache: {
+          id: "ache", name: "阿澈", title: "机车领玩人",
+          avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=82",
+          cover: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=82",
+          bio: "机车骑行 7 年，安全边界清晰、节奏稳定。带你认识适合新手的巡航线、拍照点和骑行礼仪。",
+          stats: { events: 36, followers: "1.9k", routes: 10 },
+          events: [
+            { title: "近郊咖啡骑：新手友好巡航线", date: "周六 09:00", location: "杭州良渚", img: "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=360&q=82" },
+            { title: "莫干山周末骑行", date: "周日 08:00", location: "德清莫干山", img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=360&q=82" }
+          ],
+          routes: [
+            { title: "良渚咖啡骑巡航线", desc: "路况好、弯道少，适合新手组队", tags: ["新手", "半日"] }
+          ],
+          checklists: [
+            { title: "机车新手装备清单", desc: "头盔、护具、手套、通讯设备", saved: "780" },
+            { title: "组队骑行礼仪和安全守则", desc: "手势、跟车距离、超车规则", saved: "620" }
+          ]
+        }
+      };
+
+      var eventDetails = {
+        camp1: {
+          id: "camp1", title: "山谷轻露营：把普通周末过得很舒服",
+          heroImg: "https://images.unsplash.com/photo-1475483768296-6163e08872a1?auto=format&fit=crop&w=800&q=82",
+          tags: ["新手局", "周六", "2天1夜"],
+          date: "2026年6月6日 周六", time: "09:30 集合", location: "杭州径山风景区", difficulty: "新手友好",
+          duration: "2天1夜", groupSize: "16人（剩余4位）", cost: "AA制约180元/人",
+          leader: "aye",
+          schedule: [
+            { time: "09:30", title: "集合出发", desc: "在径山停车场集合，领玩人介绍行程和安全注意" },
+            { time: "10:30", title: "到达营地", desc: "徒步 20 分钟到达营地，开始搭建帐篷" },
+            { time: "12:00", title: "户外午餐", desc: "简单路餐，领玩人分享户外食材准备技巧" },
+            { time: "14:00", title: "自由探索", desc: "周边徒步、拍照、发呆——按你的节奏来" },
+            { time: "17:00", title: "日落晚餐准备", desc: "一起准备晚餐，阿野分享营地料理方法" },
+            { time: "18:30", title: "山谷日落晚餐", desc: "在夕阳下吃一顿户外晚餐" },
+            { time: "20:00", title: "篝火聊天", desc: "围坐篝火，分享故事，看星星" }
+          ],
+          gear: ["帐篷（可租）", "睡袋/防潮垫", "头灯或手电", "个人餐具", "保暖外套", "防蚊用品", "充电宝"],
+          includes: "领玩人指导、营地费、基础急救", excludes: "个人装备（可代租）、往返交通、个人消费"
+        },
+        camp2: {
+          id: "camp2", title: "溪边轻露营：不用买齐装备也能出发",
+          heroImg: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=82",
+          tags: ["新手局", "周日", "1天"],
+          date: "2026年6月14日 周日", time: "10:00 集合", location: "杭州临安", difficulty: "新手友好",
+          duration: "1天", groupSize: "12人（剩余6位）", cost: "AA制约120元/人",
+          leader: "aye",
+          schedule: [
+            { time: "10:00", title: "集合", desc: "临安集合，分发装备清单" },
+            { time: "11:00", title: "溪边扎营", desc: "选营地、学搭帐篷" },
+            { time: "12:30", title: "溪边野餐", desc: "户外料理体验" },
+            { time: "14:00", title: "溪水玩耍", desc: "玩水、拍照、放松" },
+            { time: "16:30", title: "收整返程", desc: "学习收帐篷和环保清理" }
+          ],
+          gear: ["帐篷（可租）", "凉鞋/溯溪鞋", "防晒霜", "泳衣/速干衣", "防水袋", "零食和水"],
+          includes: "领玩人指导、营地费", excludes: "装备租赁、交通、个人消费"
+        },
+        fish1: {
+          id: "fish1", title: "新手路亚半日局：第一次抛竿练习",
+          heroImg: "https://images.unsplash.com/photo-1541746972996-4e0b0f93e586?auto=format&fit=crop&w=800&q=82",
+          tags: ["新手局", "周六", "半日"],
+          date: "2026年6月6日 周六", time: "07:00 集合", location: "杭州富阳", difficulty: "零基础可参加",
+          duration: "半日（约4小时）", groupSize: "8人（已满，可候补）", cost: "AA制约80元/人",
+          leader: "nanfeng",
+          schedule: [
+            { time: "07:00", title: "集合讲解", desc: "认识路亚装备、安全须知、今日目标鱼种" },
+            { time: "07:30", title: "抛竿练习", desc: "在开阔水域练习基本抛投动作" },
+            { time: "08:30", title: "实战作钓", desc: "沿水边移动作钓，南风逐一指导" },
+            { time: "10:30", title: "收竿总结", desc: "回顾今日收获，分享后续练习方法" }
+          ],
+          gear: ["路亚竿+轮（可借）", "拟饵（领玩人提供）", "偏光镜", "遮阳帽", "涉水鞋", "防晒霜"],
+          includes: "领玩人指导、基础拟饵", excludes: "装备租赁（可免费借用入门装）、交通"
+        },
+        hike1: {
+          id: "hike1", title: "低强度山脊线：适合第一次徒步",
+          heroImg: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=82",
+          tags: ["新手局", "周日", "半日"],
+          date: "2026年6月7日 周日", time: "08:00 集合", location: "杭州西湖群山", difficulty: "低强度（5公里）",
+          duration: "约2.5小时", groupSize: "14人（剩余8位）", cost: "免费活动",
+          leader: "linchuan",
+          schedule: [
+            { time: "08:00", title: "集合热身", desc: "简单拉伸，检查装备和补给" },
+            { time: "08:15", title: "上山", desc: "沿山脊线慢行，每30分钟短歇" },
+            { time: "09:30", title: "山顶休息", desc: "补给、拍照、看风景" },
+            { time: "10:00", title: "下山", desc: "从另一侧下山，有撤退点" },
+            { time: "10:30", title: "结束拉伸", desc: "放松拉伸，分享徒步路线推荐" }
+          ],
+          gear: ["徒步鞋（最重要）", "双肩包", "1L 水", "能量零食", "防晒霜", "雨衣（备用）"],
+          includes: "领玩人带队、路线规划", excludes: "个人装备、补给、交通"
+        },
+        bike1: {
+          id: "bike1", title: "江边夜骑：下班后的轻量出汗",
+          heroImg: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=82",
+          tags: ["新手局", "周六", "傍晚"],
+          date: "2026年6月6日 周六", time: "16:00 集合", location: "杭州滨江", difficulty: "新手友好（18km）",
+          duration: "约1.5小时", groupSize: "20人（剩余12位）", cost: "免费活动",
+          leader: "xiaobei",
+          schedule: [
+            { time: "16:00", title: "集合检查", desc: "检查车况、胎压、刹车和头盔" },
+            { time: "16:15", title: "出发骑行", desc: "沿江绿道，均速 18km/h，不卷" },
+            { time: "17:00", title: "中途休息", desc: "补给点休息，喝水补充能量" },
+            { time: "17:15", title: "返程", desc: "沿另一侧江岸返回" },
+            { time: "17:45", title: "结束放松", desc: "拉伸、交流，可自由约饭" }
+          ],
+          gear: ["自行车（可租共享单车）", "头盔（必须）", "前灯+尾灯", "水壶", "手套（推荐）"],
+          includes: "领玩人带队、路线引导", excludes: "租车费、个人补给"
+        },
+        moto1: {
+          id: "moto1", title: "近郊咖啡骑：新手友好巡航线",
+          heroImg: "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=800&q=82",
+          tags: ["新手局", "周六", "半日"],
+          date: "2026年6月6日 周六", time: "09:00 集合", location: "杭州良渚", difficulty: "新手友好",
+          duration: "约3小时", groupSize: "10人（剩余5位）", cost: "AA制约50元/人（咖啡）",
+          leader: "ache",
+          schedule: [
+            { time: "09:00", title: "集合讲解", desc: "路线说明、安全守则、编队和手势" },
+            { time: "09:20", title: "出发骑行", desc: "巡航线，路况好、弯道少" },
+            { time: "10:00", title: "咖啡站休息", desc: "到达目的地咖啡馆，交流拍照" },
+            { time: "10:40", title: "返程", desc: "另一条路线返回，经过稻田景观路" },
+            { time: "11:10", title: "结束", desc: "到达集合点，自由交流" }
+          ],
+          gear: ["摩托车", "头盔（全盔推荐）", "骑行手套", "护膝/护肘", "驾驶证+行驶证", "对讲机（可选）"],
+          includes: "领玩人带队、路线规划", excludes: "油费、咖啡、个人装备"
+        }
+      };
+
+      var checklists = {
+        camp_gear: {
+          id: "camp_gear", title: "第一次露营装备清单（轻量版）", category: "露营",
+          coverGradient: "linear-gradient(135deg, #2f7a4b, #5da86f)",
+          desc: "不用买齐全部装备，这份清单够你出发了",
+          saved: "1.2k 人保存",
+          sections: [
+            { title: "睡眠系统", items: ["帐篷（可先租，确认喜欢再买）", "睡袋（夏季选 15°C 温标即可）", "防潮垫（蛋巢垫性价比最高）", "枕头（可用衣物代替）"] },
+            { title: "餐饮系统", items: ["炉头+气罐（可借领玩人的）", "套锅（一个小锅 + 一个杯子）", "餐具（筷子+勺子够用）", "水袋/水瓶（2L 以上）"] },
+            { title: "衣物", items: ["速干T恤（别穿纯棉）", "保暖外套（晚上会冷）", "备用袜子", "拖鞋（营地穿）"] },
+            { title: "其他", items: ["头灯（别用手电，双手要自由）", "充电宝", "防蚊喷雾", "垃圾袋（带走所有垃圾）", "急救包（创可贴+碘伏）"] }
+          ],
+          budget: [
+            { item: "帐篷租赁", amount: "约50元/次" },
+            { item: "睡袋（入门）", amount: "约150元" },
+            { item: "防潮垫", amount: "约80元" },
+            { item: "炉头+套锅", amount: "约120元" },
+            { item: "头灯", amount: "约40元" }
+          ],
+          budgetTotal: "约440元（首次）",
+          tips: [
+            "第一次露营建议先租帐篷，确认自己喜欢再慢慢买装备。",
+            "不要在帐篷里做饭或吃东西，会吸引小动物。",
+            "睡袋温标看「舒适温度」，不是「极限温度」。",
+            "出发前一定告诉朋友你的行程和预计返回时间。"
+          ]
+        },
+        camp_food: {
+          id: "camp_food", title: "露营食材准备指南", category: "露营",
+          coverGradient: "linear-gradient(135deg, #e86f51, #f3a23a)",
+          desc: "从早餐到晚餐，户外也能吃好",
+          saved: "860 人保存",
+          sections: [
+            { title: "早餐", items: ["面包/吐司（不用冷藏）", "即食燕麦+奶粉", "水果（苹果、香蕉耐放）", "咖啡挂耳包"] },
+            { title: "午餐/路餐", items: ["三明治/饭团", "坚果混合装", "能量棒", "牛肉干/肉脯"] },
+            { title: "晚餐", items: ["方便面/意面（快煮型）", "真空包装肉类", "脱水蔬菜", "调味料小包装"] }
+          ],
+          budget: [
+            { item: "2天食材预算", amount: "约80-120元/人" }
+          ],
+          budgetTotal: "约100元/人",
+          tips: ["带比你以为需要的少 20%——第一次总会带多。", "所有食材提前拆掉原包装，减少垃圾。", "夏天带一个冰袋，肉类可以保鲜到晚上。"]
+        },
+        fish_gear: {
+          id: "fish_gear", title: "路亚第一套装备清单", category: "钓鱼",
+          coverGradient: "linear-gradient(135deg, #4e9ab6, #2f7a4b)",
+          desc: "竿、轮、线、饵，入门预算方案",
+          saved: "960 人保存",
+          sections: [
+            { title: "核心装备", items: ["路亚竿（UL/L调，1.8-2.1m）", "纺车轮（1000-2000型）", "PE线（0.6-0.8号）", "前导线（碳线 2-3号）"] },
+            { title: "拟饵（入门5款）", items: ["亮片（3-5g，银色/金色）", "卷尾蛆+铅头钩", "米诺（浮水型）", "波趴（早晚用）", "VIB（搜底用）"] },
+            { title: "配件", items: ["路亚钳", "偏光镜", "涉水鞋/雨鞋", "路亚包/腰包"] }
+          ],
+          budget: [
+            { item: "竿+轮套装（入门）", amount: "约300元" },
+            { item: "线+前导线", amount: "约60元" },
+            { item: "拟饵（5款）", amount: "约80元" },
+            { item: "配件（钳+镜+包）", amount: "约150元" }
+          ],
+          budgetTotal: "约590元（入门全套）",
+          tips: ["第一次去可以让领玩人借你装备试用，确认想玩再买。", "别一开始就买很贵的竿——入门套装够你用很久。", "拟饵是消耗品，挂底丢了别心疼。", "偏光镜不只是装酷，能让你看清水下结构。"]
+        },
+        hike_gear: {
+          id: "hike_gear", title: "第一次徒步装备清单", category: "徒步",
+          coverGradient: "linear-gradient(135deg, #173c2a, #4e9ab6)",
+          desc: "鞋、包、衣物、补给，入门必备",
+          saved: "2.1k 人保存",
+          sections: [
+            { title: "核心装备", items: ["徒步鞋（最重要，别穿新鞋出发）", "双肩包（20-30L 够用）", "登山杖（1-2根，省膝盖）", "水袋或水瓶（1-1.5L）"] },
+            { title: "衣物（分层穿）", items: ["速干内衣（禁止纯棉）", "薄抓绒/软壳（中层保暖）", "防风外套（外层）", "备用袜子（下山后换）"] },
+            { title: "补给和应急", items: ["能量零食（巧克力、能量胶）", "雨衣（即使天气预报说晴）", "充电宝", "小型急救包", "头灯（万一走慢用得上）"] }
+          ],
+          budget: [
+            { item: "徒步鞋（入门）", amount: "约300元" },
+            { item: "双肩包", amount: "约150元" },
+            { item: "登山杖", amount: "约80元" },
+            { item: "速干衣+外套", amount: "约200元" }
+          ],
+          budgetTotal: "约730元（核心装备）",
+          tips: ["徒步鞋最重要，不要将就。去实体店试穿再买。", "下山比上山更伤膝盖，登山杖能减轻 30% 的冲击。", "出发前剪脚趾甲，不然下山会顶得很疼。", "比预定时间多带 200ml 水——总会用到的。"]
+        },
+        bike_gear: {
+          id: "bike_gear", title: "骑行新手装备清单", category: "骑行",
+          coverGradient: "linear-gradient(135deg, #20222a, #4e9ab6)",
+          desc: "车、头盔、灯、水壶，安全第一",
+          saved: "1.5k 人保存",
+          sections: [
+            { title: "核心装备", items: ["自行车（可先骑共享单车体验）", "头盔（必须，摔一次你就懂了）", "前灯+尾灯（夜骑必备）", "水壶+水壶架"] },
+            { title: "推荐配件", items: ["骑行手套（减震+防擦伤）", "骑行裤（屁股会感谢你）", "打气筒（便携型）", "备胎+撬胎棒"] },
+            { title: "衣物", items: ["速干T恤", "防风外套（下坡会冷）", "骑行眼镜（防虫防风）"] }
+          ],
+          budget: [
+            { item: "入门自行车", amount: "约1500元起" },
+            { item: "头盔", amount: "约200元" },
+            { item: "灯组", amount: "约80元" },
+            { item: "手套+骑行裤", amount: "约200元" }
+          ],
+          budgetTotal: "约1980元（含车）/ 约480元（不含车）",
+          tips: ["头盔别买最便宜的——你的头比头盔贵。", "先参加几次领玩人的活动，再决定买什么车。", "夜骑一定要前后灯都亮，让自己被看见。", "坐垫高度调对了，膝盖才不会疼。"]
+        },
+        moto_gear: {
+          id: "moto_gear", title: "机车新手装备清单", category: "机车",
+          coverGradient: "linear-gradient(135deg, #e86f51, #20222a)",
+          desc: "头盔、护具、手套、通讯设备",
+          saved: "780 人保存",
+          sections: [
+            { title: "核心护具", items: ["全盔（DOT/3C 认证，别买山寨）", "骑行手套（带护壳）", "护膝+护肘", "骑行服/护甲衣"] },
+            { title: "推荐配件", items: ["蓝牙耳机（对讲用）", "行车记录仪", "防水背包", "胎压监测"] }
+          ],
+          budget: [
+            { item: "全盔（入门）", amount: "约500元" },
+            { item: "手套+护具", amount: "约300元" },
+            { item: "骑行服", amount: "约400元" }
+          ],
+          budgetTotal: "约1200元（核心护具）",
+          tips: ["头盔买正规品牌，别图便宜——它是你最后的防线。", "第一次组队骑行前，先自己熟悉路线和车况。", "跟车保持安全距离，别为了追队超出自己的能力。", "骑行前检查胎压、刹车、灯光——每次都要做。"]
+        }
+      };
+
+      var userData = {
+        name: "会玩用户",
+        avatar: "",
+        energy: 72,
+        energyMax: 100,
+        savedChecklists: ["camp_gear", "hike_gear"],
+        joinedEvents: ["camp1"],
+        followedCreators: ["aye", "linchuan"],
+        stats: { checklists: 3, events: 2, following: 4 }
+      };
+
+      var guides = {
+        camping: {
+          id: "camping", name: "露营", icon: "⛺",
+          coverGradient: "linear-gradient(135deg, #173c2a, #5da86f)",
+          desc: "从不过夜的公园野餐到深山野外生存，露营的玩法和装备跨度很大。这份指南帮你找到适合自己的起点。",
+          levels: [
+            {
+              level: "beginner", name: "体验级", subtitle: "不过夜 · 零装备也能玩",
+              badge: "🌿",
+              desc: "适合从来没露营过、想先感受一下的人。通常在公园、营地或朋友组织的不过夜活动中体验，装备可以全靠租或蹭朋友的。核心是感受户外氛围，没有压力。",
+              tags: ["半日", "不过夜", "可带娃"],
+              gear: ["野餐垫（家里有就行）", "天幕/遮阳棚（可共用）", "便携椅（可租）", "外卖/简餐（不用做饭）"],
+              budget: "几乎为零，带点吃的就行"
+            },
+            {
+              level: "intermediate", name: "入门级", subtitle: "过夜体验 · 基础自购装备",
+              badge: "🏕️",
+              desc: "开始尝试过夜露营，通常在设施完善的收费营地。需要购买基础睡眠系统（帐篷、睡袋、防潮垫），但不用一次买齐。跟着领玩人或者有经验的朋友一起，学搭帐篷、用户外炉具做简单的饭。这是大多数人停留的舒适区——有户外感但不吃苦。",
+              tags: ["2天1夜", "收费营地", "新手局"],
+              gear: ["帐篷（入门款200-400元）", "睡袋+防潮垫", "炉头+套锅", "头灯", "折叠椅"],
+              budget: "首次投入约 400-800 元（可分批买）"
+            },
+            {
+              level: "advanced", name: "深度级", subtitle: "徒步露营 · 野外生存",
+              badge: "🏔️",
+              desc: "不再满足于收费营地，开始背着装备走到更深的山里，在野地扎营。装备轻量化、了解天气和地形、掌握野外用火和无痕山林原则。可能需要走几个小时才能到达营地，对身体和技能都有要求。适合已经把露营当成生活方式的人。",
+              tags: ["多日", "野地扎营", "轻量化"],
+              gear: ["轻量帐篷/天幕（1-2kg）", "羽绒睡袋（温标-5°C以下）", "轻量炉具+脱水食物", "净水器/净水片", "卫星导航/地图+指南针", "急救包+应急毯"],
+              budget: "进阶装备 2000-5000 元，轻量化更贵"
+            }
+          ],
+          pathSteps: [
+            { title: "参加一次不过夜活动", desc: "在\"活动\"页面找一个新手局，感受氛围，不用买任何装备。" },
+            { title: "保存新手装备清单", desc: "去清单页保存\"第一次露营装备清单\"，按需分批购买，不用一次买齐。" },
+            { title: "跟领玩人过一次夜", desc: "报名一个2天1夜的新手局，用租借+自购混合的方式完成第一次过夜露营。" },
+            { title: "确认喜欢后再升级装备", desc: "第一次之后你就知道什么是真正需要的，再决定要不要升级轻量装备。" }
+          ],
+          faq: [
+            { q: "第一次露营需要买帐篷吗？", a: "不需要。很多新手局提供帐篷租赁（约50元/次），或者领玩人有备用帐篷可以借用。建议先体验1-2次，确认自己喜欢露营再买。入门帐篷200-400元就够用了。" },
+            { q: "露营安不安全？会不会有野生动物？", a: "成熟营地非常安全，有人管理、有厕所和水源。中国大部分露营地没有危险野生动物。领玩人会教你食物存放和安全注意事项，遵守规则就不用担心。" },
+            { q: "带孩子可以露营吗？", a: "可以，而且孩子通常比大人更开心。第一次建议选设施完善的营地（有厕所、有热水），控制在不过夜或只过一夜，带够零食和玩具。" },
+            { q: "下雨天还能露营吗？", a: "小雨不影响，甚至有不一样的体验。关键是帐篷防水指数要够（外帐PU2000mm以上），带一件雨衣，多带一套干衣服。但雷暴和大风天不建议。领玩人会根据天气决定是否取消。" }
+          ]
+        },
+        fishing: {
+          id: "fishing", name: "钓鱼", icon: "🎣",
+          coverGradient: "linear-gradient(135deg, #4e9ab6, #173c2a)",
+          desc: "从池塘边的台钓到溪流里的路亚，钓鱼不只是\"坐在那等\"。不同玩法适合不同性格的人，装备和预算也完全不同。",
+          levels: [
+            {
+              level: "beginner", name: "体验级", subtitle: "台钓/手竿 · 坐着慢慢钓",
+              badge: "🪱",
+              desc: "传统台钓是最容易上手的方式。一根手竿、一盒蚯蚓或饵料，在鱼塘或河边坐半天。不需要复杂技巧，适合想放空、不追求鱼获的人。很多农家乐和钓场提供全套装备。",
+              tags: ["半日", "鱼塘/河边", "零门槛"],
+              gear: ["手竿（钓场免费提供）", "饵料（蚯蚓或商品饵）", "小椅子/马扎", "遮阳帽", "水桶"],
+              budget: "钓场消费 30-80 元，装备可全借"
+            },
+            {
+              level: "intermediate", name: "入门级", subtitle: "路亚 · 主动找鱼",
+              badge: "🐟",
+              desc: "路亚钓鱼用假饵模拟小鱼，主动抛投和收线来吸引目标鱼。比台钓更有运动感，需要学抛竿手法、了解鱼情和拟饵选择。适合喜欢主动探索、不怕走动的人。入门装备一次投入后，后续花费很少（假饵丢了要补）。",
+              tags: ["半日-全天", "江河/溪流", "需要练习"],
+              gear: ["路亚竿+纺车轮（入门套装300-500元）", "PE线+前导线", "拟饵5-8款（亮片、米诺、软虫）", "路亚钳", "偏光镜"],
+              budget: "入门套装约 500-800 元，后续主要是买拟饵"
+            },
+            {
+              level: "advanced", name: "深度级", subtitle: "溪流探钓 · 追着鱼跑",
+              badge: "🏞️",
+              desc: "进阶玩家开始研究不同水域的鱼种、季节模式和精细化作钓。可能需要涉水走进溪流，或坐船到水库深处。装备更细分：不同调性的竿、不同用途的轮、几十种拟饵。有些人开始参加路亚比赛，或者为了某一种目标鱼跑遍周边水域。",
+              tags: ["全天", "涉水/船钓", "精细化"],
+              gear: ["多支不同调性的竿", "水滴轮+纺车轮各一套", "专业涉水裤/涉水鞋", "探鱼器（可选）", "车载竿架/竿包"],
+              budget: "进阶装备 2000-5000 元，探鱼器另算"
+            }
+          ],
+          pathSteps: [
+            { title: "去钓场体验一次台钓", desc: "找一个城市周边的钓场，不需要任何装备，感受\"在水边坐一会儿\"的状态。" },
+            { title: "跟着路亚领玩人试一次", desc: "在活动页报名新手路亚局，借领玩人的装备体验抛竿和收线的乐趣。" },
+            { title: "确认喜欢后买入门套装", desc: "参考\"路亚第一套装备清单\"，500元左右就能配齐入门装备。" },
+            { title: "慢慢积累自己的标点", desc: "每次出钓记录水域、鱼情和用饵，半年后你会有自己的\"秘密钓点\"。" }
+          ],
+          faq: [
+            { q: "我从来没钓过鱼，能玩路亚吗？", a: "可以。领玩人会从零开始教你抛竿、选饵和看水情。第一次不需要买装备，领玩人有备用竿轮可以借用。很多路亚玩家就是从零基础开始的。" },
+            { q: "路亚是不是很容易挂底丢饵？", a: "新手确实容易挂底，这是学习的一部分。入门拟饵几块钱一个，丢几个不心疼。领玩人会先带你去开阔水域练习，挂底概率低很多。" },
+            { q: "钓鱼要起很早吗？", a: "看季节和目标鱼。夏天早晚口好，确实需要早起（6-7点）。但下午和傍晚也不错。冬天不用太早。新手局通常会选舒服的时间段。" },
+            { q: "钓到的鱼能吃吗？", a: "路亚通常是 catch & release（钓后放流），享受的是过程而不是吃鱼。如果想带鱼回家，台钓更合适。具体要看水域规定。" }
+          ]
+        },
+        hiking: {
+          id: "hiking", name: "徒步", icon: "🥾",
+          coverGradient: "linear-gradient(135deg, #2f7a4b, #4e9ab6)",
+          desc: "从城市公园的2公里到高海拔的20公里穿越，徒步是最容易开始、也最能持续进阶的户外运动。关键是找到和自己体能匹配的强度。",
+          levels: [
+            {
+              level: "beginner", name: "体验级", subtitle: "城市步道 · 散步式徒步",
+              badge: "🚶",
+              desc: "就是比散步稍微认真一点。在城市公园、河边绿道或山脚的铺装路面走1-2小时，不需要任何专业装备，穿运动鞋就行。目的是让身体动起来，不追求距离和爬升。适合很久没运动、想慢慢恢复状态的人。",
+              tags: ["1-2小时", "铺装路面", "穿运动鞋就行"],
+              gear: ["运动鞋（你脚上那双）", "一瓶水", "手机（导航+拍照）"],
+              budget: "零投入"
+            },
+            {
+              level: "intermediate", name: "入门级", subtitle: "近郊低山 · 正经徒步",
+              badge: "⛰️",
+              desc: "开始走真正的山路，有爬升和下降，距离5-10公里，耗时2-4小时。需要徒步鞋来保护脚踝，登山杖来减轻膝盖负担。这是最多人享受的阶段——有成就感但不至于太累。跟着领玩人走，不用担心迷路或走错。",
+              tags: ["半日", "5-10公里", "有爬升"],
+              gear: ["徒步鞋（最重要，300-600元）", "双肩包（20-30L）", "登山杖（1-2根）", "1-1.5L水+能量零食", "速干衣（别穿纯棉）"],
+              budget: "核心装备约 500-1000 元"
+            },
+            {
+              level: "advanced", name: "深度级", subtitle: "高强度穿越 · 重装多日",
+              badge: "🏔️",
+              desc: "单日15-25公里或重装多日穿越，累计爬升可能超过1000米。需要良好的体能储备、路线规划能力和天气判断力。装备更专业：高帮徒步鞋、背负系统好的大容量背包、GPS设备。开始挑战省外甚至国外知名徒步线路。这是一种生活方式。",
+              tags: ["全天/多日", "15-25公里", "重装"],
+              gear: ["高帮防水徒步鞋", "40-60L 专业背包", "GPS/卫星通讯", "防水冲锋衣+抓绒+速干全套", "帐篷+睡袋+炉具（多日线）", "急救包+应急装备"],
+              budget: "专业装备 3000-8000 元，多日线装备另算"
+            }
+          ],
+          pathSteps: [
+            { title: "从城市步道开始", desc: "这周末就出门走2公里，不用准备任何东西。关键是让身体习惯\"走\"这件事。" },
+            { title: "报名一次低强度新手局", desc: "领玩人会根据你的体能推荐合适路线，5公里以下、有撤退点、强度可控。" },
+            { title: "先买一双徒步鞋", desc: "鞋是最值得投资的装备，去实体店试穿再买。其他装备慢慢配。" },
+            { title: "逐步拉长距离和爬升", desc: "从5公里到8公里到12公里，每次比上次多一点。不急，徒步是一辈子的事。" }
+          ],
+          faq: [
+            { q: "我体能很差，能徒步吗？", a: "能。领玩人会根据你的体能推荐合适的路线，新手的5公里强度很低，有休息点。而且队伍不走快，体能好的人也会等人。很多人第一次徒步前也觉得自己不行，走完发现比想象中轻松。" },
+            { q: "徒步和跑步有什么区别？", a: "徒步不追求速度，目的是享受路上的风景和身体活动开的感觉。跑步是训练，徒步是体验。徒步可以走走停停、拍照、吃东西，不需要强迫自己。" },
+            { q: "膝盖不好能徒步吗？", a: "可以用登山杖（两根）减轻膝盖30%的冲击力，选缓坡路线，避免长下坡。出发前咨询医生。很多人膝盖不好但用对装备和方法后照样能走。" },
+            { q: "一个人徒步安全吗？", a: "新手不建议一个人。跟领玩人或加入徒步群，有人带路、有人照应。熟了之后，简单的城市步道可以一个人走，但进山还是建议结伴。" }
+          ]
+        },
+        cycling: {
+          id: "cycling", name: "骑行", icon: "🚴",
+          coverGradient: "linear-gradient(135deg, #20222a, #4e9ab6)",
+          desc: "从骑共享单车去滨江兜风，到公路车百公里骑行，骑行的乐趣和投入可以天差地别。关键是从你现在的状态开始，而不是先买一辆很贵的车。",
+          levels: [
+            {
+              level: "beginner", name: "体验级", subtitle: "共享单车 · 城市慢骑",
+              badge: "🚲",
+              desc: "扫一辆共享单车，沿着城市绿道或江边骑5-10公里。不需要任何专业装备，头盔甚至可以先用共享单车篮子里那个。目的是感受\"风吹过耳边\"的自由感，看看自己是不是喜欢骑行的感觉。",
+              tags: ["5-15公里", "城市绿道", "零门槛"],
+              gear: ["共享单车/任何自行车", "一瓶水", "手机（导航）", "遮阳帽"],
+              budget: "零投入（共享单车几块钱）"
+            },
+            {
+              level: "intermediate", name: "入门级", subtitle: "城市夜骑 · 正经入门",
+              badge: "🚴‍♂️",
+              desc: "有了一辆自己的车（山地车或入门公路车），开始参加领玩人组织的夜骑或周末短线。距离15-30公里，均速18-22km/h。开始理解变速、踏频、骑行姿势和编队跟车。这是社交属性最强的阶段——骑完一起吃宵夜是标配。",
+              tags: ["15-30公里", "夜骑/周末", "有组织"],
+              gear: ["入门自行车（1500-3000元）", "头盔（必须，200-400元）", "前灯+尾灯", "骑行裤（屁股会感谢你）", "手套+水壶"],
+              budget: "自行车+装备约 2000-4000 元"
+            },
+            {
+              level: "advanced", name: "深度级", subtitle: "公路车/长途 · 严肃骑行",
+              badge: "🏁",
+              desc: "升级到中高端公路车，开始关注功率、踏频、心率区间。周末骑60-100公里是常态，可能参加业余比赛或挑战赛。开始研究轮组、套件、fitting和空气动力学。骑行不再是\"出去兜一圈\"，而是\"今天刷一个百公里\"。",
+              tags: ["50-100公里+", "公路车", "竞速/挑战"],
+              gear: ["碳纤维公路车（1万+）", "锁鞋+锁踏", "骑行服+背带裤", "码表+心率带+功率计", "工具包+备胎+气瓶"],
+              budget: "整车+装备 1-5 万元，上不封顶"
+            }
+          ],
+          pathSteps: [
+            { title: "骑共享单车去兜风", desc: "找个天气好的傍晚，沿江边或公园绿道骑半小时，什么都不用准备。" },
+            { title: "参加一次夜骑新手局", desc: "可以先骑共享单车来感受氛围，也可以租一辆车。领玩人会根据你的水平控制速度。" },
+            { title: "确认喜欢再买车", desc: "试过2-3次后再决定买什么车。领玩人可以帮你判断：山地车还是公路车、什么尺码适合你。" },
+            { title: "从18公里慢慢加到50公里", desc: "体能是骑出来的。每周1-2次，3个月后你会发现18公里只是热身。" }
+          ],
+          faq: [
+            { q: "我连自行车都没有，能参加吗？", a: "能。新手局可以先骑共享单车来体验。有些车店也提供租赁（约50-100元/天）。建议先参加2-3次活动，确认自己喜欢再买车。" },
+            { q: "骑18公里会不会很累？", a: "夜骑新手局的均速只有18km/h，比共享单车快不了多少。18公里大约1小时，中间有休息点。大多数第一次参加的人都能完成，而且比想象中轻松。" },
+            { q: "公路车和山地车怎么选？", a: "公路车适合铺装路面（马路、绿道），轻快但姿势激进。山地车适合混合路面，姿势舒适但更重。如果主要在城市骑行，入门公路车或平把公路车最合适。不确定的话，先参加活动感受一下。" },
+            { q: "骑行伤膝盖吗？", a: "坐垫高度调对了就不会。大多数膝盖问题来自坐垫太低。领玩人会帮你调座椅，告诉你正确的踩踏姿势。相比跑步，骑行对膝盖的冲击小很多。" }
+          ]
+        },
+        moto: {
+          id: "moto", name: "机车", icon: "🏍️",
+          coverGradient: "linear-gradient(135deg, #e86f51, #20222a)",
+          desc: "机车不只是交通工具，是一种\"去风更大的地方\"的周末打开方式。但安全门槛比前面四个都高，需要驾照、护具和成熟的心态。",
+          levels: [
+            {
+              level: "beginner", name: "体验级", subtitle: "了解+试驾 · 先摸到车",
+              badge: "🔰",
+              desc: "对机车感兴趣但还没驾照？先去驾校报名增驾（摩托车驾照D/E），或者去朋友的车行试坐一下，感受车型和坐高。也可以坐一次领玩人的后座，感受一下风和自由。这个阶段不需要花钱买车。",
+              tags: ["考驾照", "试坐/试驾", "了解车型"],
+              gear: ["驾照（先去报名增驾）", "好奇心和耐心"],
+              budget: "增驾费用约 1000-2000 元，考试周期 1-2 个月"
+            },
+            {
+              level: "intermediate", name: "入门级", subtitle: "近郊巡航 · 第一辆车",
+              badge: "🏍️",
+              desc: "拿到了驾照，买了第一辆车（250-400cc排量最适合新手）。开始参加领玩人组织的近郊巡航活动，路线简单、编队骑行、速度控制稳妥。核心是熟悉车况、练习控车和养成安全意识。装备必须到位——头盔、护具不能省。",
+              tags: ["半日-1天", "近郊", "编队骑行"],
+              gear: ["入门摩托车（250-400cc，2-4万）", "全盔（DOT/3C认证，500-1500元）", "骑行手套+护膝护肘", "骑行服/护甲衣"],
+              budget: "车2-4万 + 护具 1000-3000 元"
+            },
+            {
+              level: "advanced", name: "深度级", subtitle: "摩旅穿越 · 长途骑行",
+              badge: "🗺️",
+              desc: "开始挑战中长途摩旅，跨市甚至跨省。可能需要更大排量的车、更专业的通讯和导航设备、更全面的应急维修工具。熟悉各种路况（山路、雨路、夜路），有完善的骑行计划和应急预案。机车融入了生活方式，周末去哪取决于哪条路好骑。",
+              tags: ["多日", "跨城/跨省", "摩旅"],
+              gear: ["中排量旅行车/ADV（5万+）", "蓝牙通讯系统+运动相机", "胎压监测+行车记录仪", "专业骑行服+气囊马甲", "边箱/尾箱+维修工具包", "GPS+离线地图"],
+              budget: "进阶整车5万+，装备1-3万，上不封顶"
+            }
+          ],
+          pathSteps: [
+            { title: "报名增驾，拿到摩托车驾照", desc: "去当地驾校报名D照（三轮）或E照（两轮），D照考起来更容易。这是所有后续的前提。" },
+            { title: "参加咖啡骑，先坐后座感受", desc: "在有驾照之前，可以先参加领玩人的咖啡骑活动，坐朋友后座感受骑行的节奏和氛围。" },
+            { title: "第一辆车选 250-400cc", desc: "不要一上来就买大排量。250-400cc 动力够用、好操控、容错率高。领玩人可以帮你试车和推荐。" },
+            { title: "护具买齐再上路", desc: "头盔、手套、护具一样不能少。不是会不会摔的问题，是万一摔了有没有保护的问题。" }
+          ],
+          faq: [
+            { q: "没有摩托车驾照怎么办？", a: "需要增驾。如果你有C1驾照，去驾校报名D照（三轮摩托车），考试周期约1-2个月，费用1000-2000元。D照比E照好考，而且可以向下兼容E。没有驾照之前不要上路。" },
+            { q: "女生能骑机车吗？", a: "当然能，而且越来越多。关键是选对车型——坐高要合适，双脚能着地会更有安全感。很多入门车坐高很低（如CM300坐高只有690mm），160cm身高完全能驾驭。" },
+            { q: "骑机车是不是很危险？", a: "安全主要取决于人而不是车。遵守交规、戴好护具、不超速、不酒驾，事故率可以大幅降低。新手局的领玩人会严格控制速度和编队安全，比一个人瞎骑安全很多。但诚实地说，机车确实比其他户外活动风险更高。" },
+            { q: "第一辆车买新车还是二手？", a: "建议二手。新手难免会倒车、磕碰，二手车不心疼。而且骑一年后你更清楚自己想要什么，再换车也不亏。领玩人可以帮你看车况和价格。" }
+          ]
+        }
+      };
+
+      var guideCategories = { "露营": "camping", "钓鱼": "fishing", "徒步": "hiking", "骑行": "cycling", "机车": "moto" };
+
+      var categories = Object.keys(data);
+      var current = "推荐";
+      var joined = false;
+      var saved = false;
+      var wanted = false;
+      var followed = false;
+      var feed = document.getElementById("appFeed");
+      var hero = document.getElementById("mobileHero");
+      var heroLabel = document.getElementById("heroLabel");
+      var heroTitle = document.getElementById("heroTitle");
+      var heroDesc = document.getElementById("heroDesc");
+      var wantBtn = document.getElementById("wantBtn");
+      var followBtn = document.getElementById("followBtn");
+      var toastEl = document.getElementById("appToast");
+      var sheet = document.getElementById("actionSheet");
+      var toastTimer;
+      var pageStack = [];
+      var currentDetailPage = null;
+
+      function toast(text) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 1500);
+      }
+
+      function goBack() {
+        if (!currentDetailPage) return;
+        currentDetailPage.classList.remove("active");
+        setTimeout(function () {
+          if (currentDetailPage && currentDetailPage.parentNode) {
+            currentDetailPage.parentNode.removeChild(currentDetailPage);
+          }
+          pageStack.pop();
+          currentDetailPage = pageStack.length > 0 ? pageStack[pageStack.length - 1] : null;
+          if (currentDetailPage) currentDetailPage.classList.add("active");
+        }, 300);
+      }
+
+      function navigateTo(renderFn) {
+        if (currentDetailPage) {
+          currentDetailPage.classList.remove("active");
+          setTimeout(function () {
+            if (currentDetailPage && currentDetailPage.parentNode) {
+              currentDetailPage.parentNode.removeChild(currentDetailPage);
+            }
+            pageStack = [];
+            currentDetailPage = null;
+            _openPage(renderFn);
+          }, 300);
+        } else {
+          _openPage(renderFn);
+        }
+      }
+
+      function _openPage(renderFn) {
+        var page = document.createElement("div");
+        page.className = "detail-page";
+        document.getElementById("appPrototype").appendChild(page);
+        renderFn(page);
+        pageStack.push(page);
+        currentDetailPage = page;
+        requestAnimationFrame(function () {
+          page.classList.add("active");
+        });
+      }
+
+      function renderCreatorProfile(page, creatorId) {
+        var c = creators[creatorId];
+        if (!c) return;
+        page.innerHTML =
+          '<div class="detail-header transparent" style="z-index:5;">' +
+            '<button class="back-btn" data-back><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+            '<span class="detail-title">' + c.name + '</span>' +
+          '</div>' +
+          '<div class="detail-body">' +
+            '<div class="creator-cover" style="background-image:url(' + c.cover + ');">' +
+              '<img class="creator-avatar-lg" src="' + c.avatar + '" alt="' + c.name + '">' +
+            '</div>' +
+            '<div class="creator-profile-info">' +
+              '<h2>' + c.name + '</h2>' +
+              '<span class="role-tag">' + c.title + '</span>' +
+              '<p class="bio">' + c.bio + '</p>' +
+              '<div class="creator-stats-row">' +
+                '<div class="creator-stat"><strong>' + c.stats.events + '</strong><span>活动</span></div>' +
+                '<div class="creator-stat"><strong>' + c.stats.followers + '</strong><span>粉丝</span></div>' +
+                '<div class="creator-stat"><strong>' + c.stats.routes + '</strong><span>路线</span></div>' +
+              '</div>' +
+              '<div class="creator-actions">' +
+                '<button class="btn-follow-lg ' + (userData.followedCreators.indexOf(creatorId) > -1 ? "following" : "") + '" data-toggle-follow="' + creatorId + '">' + (userData.followedCreators.indexOf(creatorId) > -1 ? "已关注" : "关注") + '</button>' +
+                '<button class="btn-msg">发消息</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="creator-tabs">' +
+              '<span class="creator-tab active" data-ctab="events">活动</span>' +
+              '<span class="creator-tab" data-ctab="routes">路线</span>' +
+              '<span class="creator-tab" data-ctab="checklists">清单</span>' +
+            '</div>' +
+            '<div class="creator-content" id="creatorTabContent">' +
+              c.events.map(function (ev) {
+                return '<div class="creator-event-card"><img src="' + ev.img + '" alt=""><div><h4>' + ev.title + '</h4><div class="sub">' + ev.date + ' · ' + ev.location + '</div></div></div>';
+              }).join("") +
+            '</div>' +
+          '</div>';
+
+        page.querySelector('[data-back]').addEventListener("click", goBack);
+        var followBtn = page.querySelector('[data-toggle-follow]');
+        if (followBtn) {
+          followBtn.addEventListener("click", function () {
+            var idx = userData.followedCreators.indexOf(creatorId);
+            if (idx > -1) {
+              userData.followedCreators.splice(idx, 1);
+              followBtn.textContent = "关注";
+              followBtn.classList.remove("following");
+              toast("已取消关注");
+            } else {
+              userData.followedCreators.push(creatorId);
+              followBtn.textContent = "已关注";
+              followBtn.classList.add("following");
+              toast("已关注" + c.name);
+            }
+            userData.stats.following = userData.followedCreators.length;
+          });
+        }
+        page.querySelectorAll("[data-ctab]").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            page.querySelectorAll("[data-ctab]").forEach(function (t) { t.classList.remove("active"); });
+            tab.classList.add("active");
+            var key = tab.dataset.ctab;
+            var container = page.querySelector("#creatorTabContent");
+            if (key === "events") {
+              container.innerHTML = c.events.map(function (ev) {
+                return '<div class="creator-event-card"><img src="' + ev.img + '" alt=""><div><h4>' + ev.title + '</h4><div class="sub">' + ev.date + ' · ' + ev.location + '</div></div></div>';
+              }).join("");
+            } else if (key === "routes") {
+              container.innerHTML = c.routes.map(function (r) {
+                return '<div class="state-card"><strong>' + r.title + '</strong><span>' + r.desc + ' · ' + r.tags.join(" · ") + '</span></div>';
+              }).join("");
+            } else if (key === "checklists") {
+              container.innerHTML = c.checklists.map(function (cl) {
+                return '<div class="state-card" style="cursor:pointer;"><strong>' + cl.title + '</strong><span>' + cl.desc + ' · ' + cl.saved + ' 人保存</span></div>';
+              }).join("");
+            }
+          });
+        });
+      }
+
+      function renderEventDetail(page, eventId) {
+        var ev = eventDetails[eventId];
+        if (!ev) return;
+        var leader = creators[ev.leader];
+        var joinedIdx = userData.joinedEvents.indexOf(eventId);
+        var isJoined = joinedIdx > -1;
+        page.innerHTML =
+          '<div class="detail-header transparent" style="z-index:5;">' +
+            '<button class="back-btn" data-back><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+            '<span class="detail-title"></span>' +
+          '</div>' +
+          '<div class="detail-body">' +
+            '<div class="event-detail-hero" style="background-image:url(' + ev.heroImg + ');">' +
+              '<div class="event-hero-content">' +
+                '<div class="event-hero-tags">' + ev.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join("") + '</div>' +
+                '<h2>' + ev.title + '</h2>' +
+              '</div>' +
+            '</div>' +
+            '<div class="event-detail-body">' +
+              '<div class="info-card">' +
+                '<h4>基本信息</h4>' +
+                '<div class="info-row">' +
+                  '<div class="info-item"><span class="lbl">日期</span><span class="val">' + ev.date + '</span></div>' +
+                  '<div class="info-item"><span class="lbl">时间</span><span class="val">' + ev.time + '</span></div>' +
+                  '<div class="info-item"><span class="lbl">地点</span><span class="val">' + ev.location + '</span></div>' +
+                  '<div class="info-item"><span class="lbl">难度</span><span class="val">' + ev.difficulty + '</span></div>' +
+                  '<div class="info-item"><span class="lbl">时长</span><span class="val">' + ev.duration + '</span></div>' +
+                  '<div class="info-item"><span class="lbl">人数</span><span class="val">' + ev.groupSize + '</span></div>' +
+                '</div>' +
+              '</div>' +
+              (leader ? '<div class="info-card">' +
+                '<h4>领玩人</h4>' +
+                '<div class="leader-card" data-creator="' + ev.leader + '">' +
+                  '<img src="' + leader.avatar + '" alt="' + leader.name + '">' +
+                  '<div><div class="name">' + leader.name + '</div><div class="role">' + leader.title + '</div></div>' +
+                  '<span style="margin-left:auto;color:var(--muted);font-size:12px;">查看主页 →</span>' +
+                '</div>' +
+              '</div>' : "") +
+              '<div class="info-card">' +
+                '<h4>行程安排</h4>' +
+                '<div class="schedule-list">' +
+                  ev.schedule.map(function (s) {
+                    return '<div class="schedule-item"><span class="schedule-time">' + s.time + '</span><div><strong>' + s.title + '</strong><span>' + s.desc + '</span></div></div>';
+                  }).join("") +
+                '</div>' +
+              '</div>' +
+              '<div class="info-card">' +
+                '<h4>需要准备</h4>' +
+                '<div class="gear-list">' +
+                  ev.gear.map(function (g) { return '<div class="gear-item"><span class="gear-icon">✓</span>' + g + '</div>'; }).join("") +
+                '</div>' +
+              '</div>' +
+              '<div class="info-card">' +
+                '<h4>费用说明</h4>' +
+                '<div class="info-row">' +
+                  '<div class="info-item"><span class="lbl">包含</span><span class="val">' + ev.includes + '</span></div>' +
+                  '<div class="info-item"><span class="lbl">不含</span><span class="val">' + ev.excludes + '</span></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bottom-action-bar">' +
+            '<div class="price"><strong>' + ev.cost + '</strong><span>费用AA制</span></div>' +
+            '<button class="btn-join ' + (isJoined ? "following" : "") + '" data-join-event="' + eventId + '" style="' + (isJoined ? "background:rgba(47,122,75,.12);color:#2f7a4b;" : "") + '">' + (isJoined ? "已报名" : "报名参加") + '</button>' +
+          '</div>';
+
+        page.querySelector("[data-back]").addEventListener("click", goBack);
+        var joinBtn = page.querySelector("[data-join-event]");
+        if (joinBtn) {
+          joinBtn.addEventListener("click", function () {
+            var idx = userData.joinedEvents.indexOf(eventId);
+            if (idx > -1) {
+              userData.joinedEvents.splice(idx, 1);
+              joinBtn.textContent = "报名参加";
+              joinBtn.style.background = "";
+              joinBtn.style.color = "";
+              toast("已取消报名");
+            } else {
+              userData.joinedEvents.push(eventId);
+              joinBtn.textContent = "已报名";
+              joinBtn.style.background = "rgba(47,122,75,.12)";
+              joinBtn.style.color = "#2f7a4b";
+              toast("报名成功，活动前会收到提醒");
+            }
+            userData.stats.events = userData.joinedEvents.length;
+          });
+        }
+        var leaderCard = page.querySelector("[data-creator]");
+        if (leaderCard) {
+          leaderCard.addEventListener("click", function () {
+            navigateTo(function (p) { renderCreatorProfile(p, ev.leader); });
+          });
+        }
+      }
+
+      function renderChecklistDetail(page, checklistId) {
+        var cl = checklists[checklistId];
+        if (!cl) return;
+        var isSaved = userData.savedChecklists.indexOf(checklistId) > -1;
+        page.innerHTML =
+          '<div class="detail-body" style="display:flex;flex-direction:column;">' +
+            '<div class="checklist-cover" style="background:' + cl.coverGradient + ';">' +
+              '<button class="back-btn" data-back style="color:#fff;background:rgba(255,255,255,.18);margin-bottom:16px;"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+              '<div class="cat">' + cl.category + ' · 新手清单</div>' +
+              '<h2>' + cl.title + '</h2>' +
+              '<div class="meta">' + cl.desc + ' · ' + cl.saved + '</div>' +
+            '</div>' +
+            '<div class="checklist-body" style="flex:1;overflow:auto;">' +
+              cl.sections.map(function (sec) {
+                return '<div class="checklist-section"><h4>' + sec.title + '</h4>' +
+                  sec.items.map(function (item) {
+                    return '<div class="check-item" data-toggle-check><div class="check-circle"></div><span class="check-label">' + item + '</span></div>';
+                  }).join("") +
+                '</div>';
+              }).join("") +
+              '<div class="checklist-section">' +
+                '<h4>预算参考</h4>' +
+                cl.budget.map(function (b) {
+                  return '<div class="budget-row"><span>' + b.item + '</span><span class="amount">' + b.amount + '</span></div>';
+                }).join("") +
+                '<div class="budget-total"><span>首次投入预估</span><span style="color:var(--coral);">' + cl.budgetTotal + '</span></div>' +
+              '</div>' +
+              '<div class="checklist-section">' +
+                '<h4>新手提示</h4>' +
+                cl.tips.map(function (t) { return '<div class="tip-card">' + t + '</div>'; }).join("") +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bottom-action-bar">' +
+            '<div class="price"><strong>' + cl.saved + '</strong><span>已保存</span></div>' +
+            '<button class="btn-join ' + (isSaved ? "following" : "") + '" data-save-checklist="' + checklistId + '" style="' + (isSaved ? "background:rgba(47,122,75,.12);color:#2f7a4b;" : "") + '">' + (isSaved ? "已保存" : "保存清单") + '</button>' +
+          '</div>';
+
+        page.querySelector("[data-back]").addEventListener("click", goBack);
+        var saveBtn = page.querySelector("[data-save-checklist]");
+        if (saveBtn) {
+          saveBtn.addEventListener("click", function () {
+            var idx = userData.savedChecklists.indexOf(checklistId);
+            if (idx > -1) {
+              userData.savedChecklists.splice(idx, 1);
+              saveBtn.textContent = "保存清单";
+              saveBtn.style.background = "";
+              saveBtn.style.color = "";
+              toast("已取消保存");
+            } else {
+              userData.savedChecklists.push(checklistId);
+              saveBtn.textContent = "已保存";
+              saveBtn.style.background = "rgba(47,122,75,.12)";
+              saveBtn.style.color = "#2f7a4b";
+              toast("清单已保存到我的准备库");
+            }
+            userData.stats.checklists = userData.savedChecklists.length;
+          });
+        }
+        page.querySelectorAll("[data-toggle-check]").forEach(function (item) {
+          item.addEventListener("click", function () {
+            item.classList.toggle("done");
+          });
+        });
+      }
+
+      function renderFullProfile(page) {
+        var pct = Math.round(userData.energy / userData.energyMax * 100);
+        page.innerHTML =
+          '<div class="detail-header">' +
+            '<button class="back-btn" data-back><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+            '<span class="detail-title">我的</span>' +
+          '</div>' +
+          '<div class="detail-body">' +
+            '<div class="my-profile-header">' +
+              '<img class="my-avatar" src="' + (userData.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=82") + '" alt="">' +
+              '<h2>' + userData.name + '</h2>' +
+              '<div class="energy-lvl">⚡ 能量值 ' + userData.energy + '/' + userData.energyMax + '</div>' +
+            '</div>' +
+            '<div class="energy-bar-wrap"><div class="energy-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<div class="my-stats">' +
+              '<div class="my-stat-card"><strong>' + userData.stats.checklists + '</strong><span>已保存清单</span></div>' +
+              '<div class="my-stat-card"><strong>' + userData.stats.events + '</strong><span>已报名活动</span></div>' +
+              '<div class="my-stat-card"><strong>' + userData.stats.following + '</strong><span>关注领玩人</span></div>' +
+            '</div>' +
+            '<div class="my-section">' +
+              '<h4>我的清单</h4>' +
+              (userData.savedChecklists.length > 0 ? userData.savedChecklists.map(function (cid) {
+                var cl = checklists[cid];
+                if (!cl) return "";
+                return '<div class="my-list-item" data-checklist="' + cid + '"><div class="icon-sq" style="background:' + cl.coverGradient + ';">📋</div><div class="info"><strong>' + cl.title + '</strong><span>' + cl.category + ' · ' + cl.saved + '</span></div><span class="arrow">›</span></div>';
+              }).join("") : '<div class="state-card"><span>还没有保存清单，去首页看看新手推荐吧。</span></div>') +
+            '</div>' +
+            '<div class="my-section">' +
+              '<h4>我的活动</h4>' +
+              (userData.joinedEvents.length > 0 ? userData.joinedEvents.map(function (eid) {
+                var ev = eventDetails[eid];
+                if (!ev) return "";
+                return '<div class="my-list-item" data-event="' + eid + '"><div class="icon-sq" style="background:rgba(47,122,75,.1);">📅</div><div class="info"><strong>' + ev.title + '</strong><span>' + ev.date + ' · ' + ev.location + '</span></div><span class="arrow">›</span></div>';
+              }).join("") : '<div class="state-card"><span>还没有报名活动，去看看本周值得出发的内容吧。</span></div>') +
+            '</div>' +
+            '<div class="my-section">' +
+              '<h4>关注的领玩人</h4>' +
+              (userData.followedCreators.length > 0 ? userData.followedCreators.map(function (cid) {
+                var c = creators[cid];
+                if (!c) return "";
+                return '<div class="my-list-item" data-creator="' + cid + '"><img src="' + c.avatar + '" style="width:40px;height:40px;border-radius:50%;object-fit:cover;"><div class="info"><strong>' + c.name + '</strong><span>' + c.title + '</span></div><span class="arrow">›</span></div>';
+              }).join("") : '<div class="state-card"><span>还没有关注领玩人，先去看看领玩人推荐吧。</span></div>') +
+            '</div>' +
+            '<div style="height:24px;"></div>' +
+          '</div>';
+
+        page.querySelector("[data-back]").addEventListener("click", goBack);
+        page.querySelectorAll("[data-checklist]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            navigateTo(function (p) { renderChecklistDetail(p, el.dataset.checklist); });
+          });
+        });
+        page.querySelectorAll("[data-event]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            navigateTo(function (p) { renderEventDetail(p, el.dataset.event); });
+          });
+        });
+        page.querySelectorAll("[data-creator]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            navigateTo(function (p) { renderCreatorProfile(p, el.dataset.creator); });
+          });
+        });
+      }
+
+      function setHero(item, eid) {
+        heroLabel.textContent = item.hero[0];
+        heroTitle.textContent = item.hero[1];
+        heroDesc.textContent = item.hero[2];
+        followBtn.textContent = followed ? "已关注" : item.hero[4];
+        followBtn.classList.toggle("is-active", followed);
+        wantBtn.textContent = "去看看这场活动";
+        wantBtn.classList.remove("is-active");
+        wantBtn.setAttribute("data-scene-event", eid || eventIdMap[current] || "camp1");
+        followBtn.setAttribute("data-scene-creator", item.hero[4] ? item.hero[4].replace("关注", "") : "阿野");
+        hero.style.backgroundImage = "linear-gradient(180deg, rgba(0, 0, 0, .26) 0%, rgba(0, 0, 0, .08) 38%, rgba(9, 18, 12, .72) 100%), url('" + item.hero[3] + "')";
+      }
+
+      function chips() {
+        return '<div class="chips">' + categories.map(function (name) {
+          return '<span class="chip ' + (name === current ? "active" : "") + '" data-category="' + name + '">' + name + '</span>';
+        }).join("") + '</div>';
+      }
+
+      var eventIdMap = { "推荐": "camp1", "露营": "camp1", "钓鱼": "fish1", "徒步": "hike1", "骑行": "bike1", "机车": "moto1" };
+      var creatorIdMap = { "推荐": "aye", "露营": "aye", "钓鱼": "nanfeng", "徒步": "linchuan", "骑行": "xiaobei", "机车": "ache" };
+
+      var heroScenes = [
+        {
+          label: "本周精选 · 新手友好",
+          title: "离开城市 2 小时，把周末还给自己",
+          desc: "露营领玩人阿野带队，去山谷里吃一顿日落晚餐。",
+          img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82",
+          eventId: "camp1",
+          creatorName: "阿野",
+          color: "#2f7a4b"
+        },
+        {
+          label: "下班充电 · 城市夜骑",
+          title: "18 公里江边夜骑，把低能量甩掉",
+          desc: "骑行领玩人小北带队，均速 18km/h，不卷不竞速。",
+          img: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=82",
+          eventId: "bike1",
+          creatorName: "小北",
+          color: "#20222a"
+        },
+        {
+          label: "放空半日 · 路亚初体验",
+          title: "找一处水边，把注意力重新收回来",
+          desc: "路亚领玩人南风带你认识水域、竿轮和第一套拟饵。",
+          img: "https://images.unsplash.com/photo-1519659528534-7fd733a832a0?auto=format&fit=crop&w=900&q=82",
+          eventId: "fish1",
+          creatorName: "南风",
+          color: "#4e9ab6"
+        },
+        {
+          label: "恢复状态 · 低强度徒步",
+          title: "用一条 5 公里山脊线，把身体重新打开",
+          desc: "徒步领玩人林川带你走有撤退点的轻路线，适合第一次。",
+          img: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=82",
+          eventId: "hike1",
+          creatorName: "林川",
+          color: "#173c2a"
+        }
+      ];
+      var heroSceneIndex = 0;
+      var heroRotationTimer = null;
+
+      function startHeroRotation() {
+        if (heroRotationTimer) clearInterval(heroRotationTimer);
+        heroRotationTimer = setInterval(function () {
+          heroSceneIndex = (heroSceneIndex + 1) % heroScenes.length;
+          applyHeroScene(heroScenes[heroSceneIndex]);
+        }, 5000);
+      }
+
+      function applyHeroScene(scene) {
+        var heroEl = document.getElementById("mobileHero");
+        heroEl.classList.add("fading");
+        setTimeout(function () {
+          heroLabel.textContent = scene.label;
+          heroTitle.textContent = scene.title;
+          heroDesc.textContent = scene.desc;
+          heroEl.style.backgroundImage = "linear-gradient(180deg, rgba(0, 0, 0, .26) 0%, rgba(0, 0, 0, .08) 38%, rgba(9, 18, 12, .72) 100%), url('" + scene.img + "')";
+          heroEl.querySelector("[data-scene-event]").setAttribute("data-scene-event", scene.eventId);
+          var fb = heroEl.querySelector("[data-scene-creator]");
+          if (fb) {
+            fb.textContent = followed ? "已关注" : "关注" + scene.creatorName;
+            fb.setAttribute("data-scene-creator", scene.creatorName);
+          }
+          updateHeroDots();
+          heroEl.classList.remove("fading");
+        }, 350);
+      }
+
+      function updateHeroDots() {
+        var dots = document.querySelectorAll(".hero-dot-indicator");
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle("active", i === heroSceneIndex);
+        });
+      }
+
+      function stopHeroRotation() {
+        if (heroRotationTimer) { clearInterval(heroRotationTimer); heroRotationTimer = null; }
+      }
+
+      function updateHeroDotsSingle(activeIdx) {
+        var dots = document.querySelectorAll(".hero-dot-indicator");
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle("active", i === activeIdx);
+        });
+      }
+
+
+      function renderGuidePage(page, guideId) {
+        var g = guides[guideId];
+        if (!g) return;
+        var levelClass = ["level-beginner", "level-intermediate", "level-advanced"];
+        page.innerHTML =
+          '<div class="detail-body" style="display:flex;flex-direction:column;">' +
+            '<div class="guide-cover" style="background:' + g.coverGradient + ';">' +
+              '<button class="back-btn" data-back style="color:#fff;background:rgba(255,255,255,.18);margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+              '<div class="cat-badge">' + g.icon + ' ' + g.name + ' 玩法指南</div>' +
+              '<h2>从第一次尝试到深度玩家</h2>' +
+              '<div class="sub">' + g.desc + '</div>' +
+            '</div>' +
+            '<div class="guide-body" style="flex:1;overflow:auto;">' +
+
+              '<div class="guide-section">' +
+                '<h3>玩法进阶路线</h3>' +
+                '<div class="section-desc">三个层级，看看你现在在哪、下一步可以去哪。</div>' +
+                '<div class="level-cards">' +
+                  g.levels.map(function (lv, i) {
+                    return '<div class="level-card ' + levelClass[i] + '">' +
+                      '<div class="level-card-header">' +
+                        '<div class="level-badge">' + lv.badge + '</div>' +
+                        '<div class="level-info">' +
+                          '<strong>' + lv.name + ' · ' + lv.subtitle + '</strong>' +
+                          '<div class="tags-row">' + lv.tags.map(function (t) { return '<span class="mini-tag">' + t + '</span>'; }).join("") + '</div>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="level-card-body">' +
+                        '<div class="desc">' + lv.desc + '</div>' +
+                        '<div class="level-gear-row">' + lv.gear.map(function (g) { return '<div class="level-gear-item"><span class="dot" style="background:var(--green);"></span>' + g + '</div>'; }).join("") + '</div>' +
+                        '<div class="level-budget">💰 ' + lv.budget + '</div>' +
+                      '</div>' +
+                    '</div>';
+                  }).join("") +
+                '</div>' +
+              '</div>' +
+
+              '<div class="guide-section">' +
+                '<h3>新手推荐路径</h3>' +
+                '<div class="section-desc">不用一步到位，跟着这条路一步步来。</div>' +
+                '<div class="path-card">' +
+                  '<div class="path-steps">' +
+                    g.pathSteps.map(function (s, i) {
+                      return '<div class="path-step">' +
+                        '<div class="path-num">' + (i + 1) + '</div>' +
+                        '<div><strong>' + s.title + '</strong><span>' + s.desc + '</span></div>' +
+                      '</div>';
+                    }).join("") +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="guide-section">' +
+                '<h3>常见疑问</h3>' +
+                '<div class="section-desc">第一次出发前最常被问到的问题。</div>' +
+                g.faq.map(function (f, i) {
+                  return '<div class="faq-item' + (i === 0 ? ' open' : '') + '">' +
+                    '<div class="faq-q" data-toggle-faq>' + f.q + '</div>' +
+                    '<div class="faq-a"><p>' + f.a + '</p></div>' +
+                  '</div>';
+                }).join("") +
+              '</div>' +
+
+            '</div>' +
+          '</div>';
+
+        page.querySelector("[data-back]").addEventListener("click", goBack);
+        page.querySelectorAll("[data-toggle-faq]").forEach(function (q) {
+          q.addEventListener("click", function () {
+            q.parentElement.classList.toggle("open");
+          });
+        });
+      }
+
+      function renderHome(name) {
+        current = name || current;
+        var item = data[current];
+        var eid = eventIdMap[current];
+        var cid = creatorIdMap[current];
+        if (current === "推荐") {
+          heroSceneIndex = 0;
+          applyHeroScene(heroScenes[0]);
+          startHeroRotation();
+        } else {
+          stopHeroRotation();
+          setHero(item, eid);
+          updateHeroDotsSingle(0);
+        }
+        var guideBanner = "";
+        if (current !== "推荐" && guideCategories[current]) {
+          var g = guides[guideCategories[current]];
+          guideBanner = '<div class="guide-banner" data-guide="' + guideCategories[current] + '" style="background:' + g.coverGradient + ';">' +
+            '<div class="banner-icon">' + g.icon + '</div>' +
+            '<div class="banner-info"><strong>' + g.name + '怎么玩？</strong><span>从零基础到进阶，看看你在哪一层</span></div>' +
+            '<span class="banner-arrow">›</span>' +
+          '</div>';
+        }
+        feed.innerHTML = chips() + guideBanner +
+          '<div class="section-title"><h3>本周值得出发</h3><span data-action="openSheet">全部</span></div>' +
+          '<article class="event-card" data-event="' + eid + '" style="cursor:pointer;">' +
+            '<img src="' + item.event[2] + '" alt="' + current + '活动">' +
+            '<div><div class="event-meta"><span class="tag energy-dot">周六</span><span class="tag">新手局</span></div>' +
+            '<h4>' + item.event[0] + '</h4><p>' + item.event[1] + '</p>' +
+            '<div class="mini-row"><span class="energy-dot">已有 ' + (joined ? Number(item.event[3]) + 1 : item.event[3]) + ' 人想去</span><span class="' + (joined ? "is-active" : "") + '" data-action="join">' + (joined ? "已加入" : "加入这场") + '</span></div></div>' +
+          '</article>' +
+          '<div class="section-title"><h3>跟领玩人学怎么玩</h3><span data-action="shuffle">换一批</span></div>' +
+          '<div class="creator-row">' + item.creators.map(function (creator, index) {
+            return '<div class="creator" data-creator="' + cid + '" style="background-image: url(https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=420&q=82); background-position:' + (index ? "64% center" : "center") + ';"><b>' + creator[0] + '</b><span>' + creator[1] + '</span></div>';
+          }).join("") + '</div>' +
+          '<div class="section-title"><h3>会玩的人怎么生活</h3><span data-action="save">高光记录</span></div>' +
+          '<article class="moment"><img src="' + item.moment[2] + '" alt="高光记录"><strong>' + item.moment[0] + '</strong><span>' + item.moment[1] + '</span></article>';
+      }
+
+      function renderPanel(type) {
+        sheet.classList.remove("show");
+        if (type === "circles") {
+          feed.innerHTML = '<div class="section-title"><h3>圈子</h3><span>3 个活跃</span></div><div class="state-grid">' +
+            '<div class="state-card"><strong>杭州周末轻户外</strong><span>2.4 万人 · 今天 128 条新动态 · 适合找搭子、问路线、看装备。</span></div>' +
+            '<div class="state-card"><strong>第一次也能玩</strong><span>新手提问区，领玩人会把预算、强度和安全注意点讲清楚。</span></div>' +
+            '<div class="state-card"><strong>城市下班后</strong><span>骑行、夜走、咖啡骑和短途散心，用碎片时间恢复状态。</span></div>' +
+          '</div>';
+        }
+        if (type === "events") {
+          feed.innerHTML = '<div class="section-title"><h3>活动日历</h3><span data-action="openSheet">发起</span></div><div class="state-grid">' +
+            '<div class="state-card"><strong>周六 09:30 · 山谷轻露营</strong><span>剩余 4 位 · 新手友好 · 费用 AA · 领玩人阿野。</span></div>' +
+            '<div class="state-card"><strong>周六 16:00 · 江边夜骑</strong><span>18 公里 · 均速 18km/h · 可租车 · 领玩人小北。</span></div>' +
+            '<div class="state-card"><strong>周日 08:00 · 低强度徒步</strong><span>5 公里 · 有撤退点 · 适合第一次徒步。</span></div>' +
+          '</div>';
+        }
+        if (type === "profile") {
+          feed.innerHTML = '<div class="section-title"><h3>我的能量记录</h3><span>本周 +36</span></div><div class="state-grid">' +
+            '<div class="state-card"><strong>已保存 8 份新手清单</strong><span>' + (saved ? "刚刚保存了本次活动清单。" : "保存清单后，会沉淀成你的兴趣准备库。") + '</span></div>' +
+            '<div class="state-card"><strong>想去 5 场活动</strong><span>' + (wanted ? "已把当前精选加入想去列表。" : "点击想去后，这里会出现你的出发计划。") + '</span></div>' +
+            '<div class="state-card"><strong>关注 6 位领玩人</strong><span>' + (followed ? "已关注当前领玩人，后续活动会优先推荐。" : "关注领玩人后，首页推荐会更稳定。") + '</span></div>' +
+          '</div>';
+        }
+      }
+
+      function dismissAllPages() {
+        if (currentDetailPage) {
+          currentDetailPage.classList.remove("active");
+          var page = currentDetailPage;
+          setTimeout(function () {
+            if (page && page.parentNode) page.parentNode.removeChild(page);
+          }, 300);
+          pageStack = [];
+          currentDetailPage = null;
+        }
+      }
+
+      function setTab(tab) {
+        document.querySelectorAll(".tabbar .tab").forEach(function (el) {
+          el.classList.toggle("active", el.dataset.tab === tab);
+        });
+        if (tab === "home") { dismissAllPages(); current = "推荐"; renderHome(current); }
+        if (tab === "launch") {
+          dismissAllPages();
+          sheet.classList.add("show");
+          toast("选择报名或保存清单");
+        }
+        if (tab === "profile") navigateTo(function (p) { renderFullProfile(p); });
+        if (tab === "circles" || tab === "events") { dismissAllPages(); renderPanel(tab); }
+      }
+
+      wantBtn.addEventListener("click", function () {
+        stopHeroRotation();
+        var eid = wantBtn.getAttribute("data-scene-event") || eventIdMap[current] || "camp1";
+        navigateTo(function (p) { renderEventDetail(p, eid); });
+      });
+      followBtn.addEventListener("click", function () {
+        followed = !followed;
+        var creatorName = followBtn.getAttribute("data-scene-creator") || "阿野";
+        followBtn.textContent = followed ? "已关注" : ("关注" + creatorName);
+        followBtn.classList.toggle("is-active", followed);
+        toast(followed ? "已关注领玩人" : "已取消关注");
+      });
+      document.getElementById("joinBtn").addEventListener("click", function () {
+        joined = true;
+        sheet.classList.remove("show");
+        renderHome(current);
+        toast("报名意向已提交");
+      });
+      document.getElementById("saveBtn").addEventListener("click", function () {
+        saved = true;
+        sheet.classList.remove("show");
+        toast("已保存第一次出发清单");
+      });
+      document.querySelector(".tabbar").addEventListener("click", function (event) {
+        var tab = event.target.closest(".tab");
+        if (tab) setTab(tab.dataset.tab);
+      });
+      feed.addEventListener("click", function (event) {
+        var chip = event.target.closest("[data-category]");
+        var action = event.target.closest("[data-action]");
+        var eventCard = event.target.closest("[data-event]");
+        var creatorCard = event.target.closest("[data-creator]");
+        var guideBanner = event.target.closest("[data-guide]");
+
+        if (chip) {
+          renderHome(chip.dataset.category);
+          toast("已切换到" + chip.dataset.category);
+          return;
+        }
+        if (guideBanner) {
+          navigateTo(function (p) { renderGuidePage(p, guideBanner.dataset.guide); });
+          return;
+        }
+        if (eventCard && !action) {
+          navigateTo(function (p) { renderEventDetail(p, eventCard.dataset.event); });
+          return;
+        }
+        if (creatorCard && !action) {
+          navigateTo(function (p) { renderCreatorProfile(p, creatorCard.dataset.creator); });
+          return;
+        }
+        if (!action) return;
+        if (action.dataset.action === "join" || action.dataset.action === "openSheet") {
+          if (action.dataset.action === "openSheet") sheet.classList.add("show");
+          if (action.dataset.action === "join") {
+            joined = true;
+            sheet.classList.add("show");
+          }
+        }
+        if (action.dataset.action === "follow") {
+          followed = true;
+          setHero(data[current]);
+          toast("已关注领玩人");
+        }
+        if (action.dataset.action === "save") {
+          saved = true;
+          toast("已保存高光记录");
+        }
+        if (action.dataset.action === "shuffle") {
+          var next = categories[(categories.indexOf(current) + 1) % categories.length];
+          renderHome(next);
+          toast("已换一批领玩人");
+        }
+      });
+
+      applyHeroScene(heroScenes[0]);
+      startHeroRotation();
+      renderHome(current);
+    }());
+
+    // —— App 模式（移动端纯体验）——
+    (function() {
+      var isApp = window.location.search.indexOf('app') > -1;
+      if (!isApp) return;
+      document.documentElement.classList.add('app-mode');
+      var style = document.createElement('style');
+      style.textContent = [
+        '.app-mode .topbar { display: none !important; }',
+        '.app-mode .strategy { display: none !important; }',
+        '.app-mode .brand-board { display: none !important; }',
+        '.app-mode .hero-copy { display: none !important; }',
+        '.app-mode .hero-grid { display: block !important; }',
+        '.app-mode .page { width: 100% !important; max-width: 460px !important; padding: 0 !important; margin: 0 auto !important; }',
+        '.app-mode body { background: #1a241d !important; display: flex; align-items: center; justify-content: center; min-height: 100dvh; }',
+        '.app-mode .phone-shell { margin: 0 auto !important; width: 100% !important; border-radius: 0 !important; padding: 0 !important; background: transparent !important; border: none !important; box-shadow: none !important; }',
+        '.app-mode .phone { border-radius: 0 !important; height: 100dvh !important; max-height: 100dvh !important; }',
+        '@media (min-width: 461px) { .app-mode .phone-shell { width: 390px !important; border-radius: 44px !important; padding: 12px !important; background: #1a241d !important; } .app-mode .phone { border-radius: 34px !important; height: 844px !important; } .app-mode body { padding: 20px 0; } }'
+      ].join('\n');
+      document.head.appendChild(style);
+    })();
+  </script>
+</body>
+</html>
